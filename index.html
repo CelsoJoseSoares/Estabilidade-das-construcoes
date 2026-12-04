@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabaritos Interativos — Estabilidade das Construções (IFRO)</title>
+  <style>
+    :root {
+      --if-verde: #237337;
+      --if-verde-escuro: #195528;
+      --if-verde-claro: #edf6ef;
+      --if-verde-borda: #b7d8bf;
+      --texto: #1f2937;
+      --texto-sec: #4b5563;
+      --fundo: #f3f5f7;
+      --cartao: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    header.cabecalho {
+      background: var(--cartao);
+      border-top: 6px solid var(--if-verde);
+      border-radius: 10px;
+      padding: 24px 24px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 22px;
+    }
+
+    .instituicao {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .subinfo {
+      font-size: 0.92rem;
+      color: var(--texto-sec);
+      margin-top: 3px;
+    }
+
+    .titulo {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--if-verde);
+      margin: 12px 0 6px;
+    }
+
+    .descricao {
+      font-size: 0.92rem;
+      color: var(--texto-sec);
+      margin: 0;
+    }
+
+    .secao-titulo {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--texto-sec);
+      margin: 18px 0 10px 4px;
+    }
+
+    .lista-gabaritos {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gabarito-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--cartao);
+      border: 1px solid #e5e7eb;
+      border-left: 5px solid var(--if-verde);
+      border-radius: 10px;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+    }
+
+    .gabarito-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(35, 115, 55, 0.12);
+      border-color: var(--if-verde);
+    }
+
+    .gabarito-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      color: var(--if-verde-escuro);
+    }
+
+    .gabarito-info p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--texto-sec);
+    }
+
+    .tag-ano {
+      display: inline-block;
+      background: var(--if-verde-claro);
+      color: var(--if-verde-escuro);
+      border: 1px solid var(--if-verde-borda);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .seta {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--if-verde);
+      flex-shrink: 0;
+    }
+
+    footer.rodape {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--texto-sec);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="cabecalho">
+      <div class="instituicao">Instituto Federal de Rondônia &mdash; <em>Campus</em> Porto Velho Calama</div>
+      <div class="subinfo">Curso Técnico em Edificações &ndash; 2° ano &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
+      <h1 class="titulo">Estabilidade das Construções &mdash; Gabaritos Interativos</h1>
+      <p class="descricao">Selecione a avaliação abaixo e informe seus dados personalizados para consultar a resolução completa passo a passo.</p>
+    </header>
+
+    <div class="secao-titulo">Avaliações Disponíveis</div>
+
+    <main class="lista-gabaritos">
+      <!--
+        PARA ADICIONAR UM NOVO GABARITO NO FUTURO:
+        1. Suba o novo arquivo .html neste mesmo repositório do GitHub.
+        2. Copie o bloco <a class="gabarito-link" ...>...</a> abaixo e altere o href, título e descrição.
+      -->
+      <a class="gabarito-link" href="gabarito-recuperacao-2sem-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">2026 &bull; 2° Semestre</span>
+          <h2>Avaliação de Recuperação do 2° Semestre</h2>
+          <p>Reações de apoio, momentos pelo corte da seção e diagramas N, V e M (dados: dia e mês de nascimento).</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+    </main>
+
+    <footer class="rodape">
+      IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções
+    </footer>
+  </div>
+</body>
+</html>
