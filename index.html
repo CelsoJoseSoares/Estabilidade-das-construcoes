@@ -434,31 +434,37 @@
       // { bimestre: "3° Bim.", titulo: "Reações de Apoio em Vigas", descricao: "Cálculo passo a passo com carga distribuída", url: "https://www.youtube.com/watch?v=SEU_CODIGO" },
     ];
 
-    // 3) APOSTILA PARA LEITURA (coloque os PDFs na pasta "apostila/")
+    // 3) APOSTILA PARA LEITURA (pasta "apostila/")
     const APOSTILAS = [
-      // Exemplo:
-      // { ano: 2026, bimestre: "Geral", titulo: "Apostila Completa de Estabilidade das Construções", arquivo: "apostila/apostila-estabilidade.pdf" },
+      { ano: 2026, bimestre: "Geral", titulo: "Notas de Aula — Estabilidade das Construções", arquivo: "apostila/Notas_de_Aula_Estabilidade.pdf" },
     ];
 
-    // 4) LISTAS DE EXERCÍCIOS (coloque os PDFs na pasta "listas/")
+    // 4) LISTAS DE EXERCÍCIOS (pasta "listas/")
     const LISTAS = [
-      // Exemplo:
-      // { ano: 2026, bimestre: "1° Bim.", titulo: "Lista 01 — Vetores e Força Resultante", arquivo: "listas/lista-01.pdf" },
+      // Qualquer PDF que você subir na pasta "listas/" do GitHub aparecerá aqui automaticamente!
     ];
 
-    // 5) TRABALHOS (coloque os PDFs na pasta "trabalhos/")
+    // 5) TRABALHOS (pasta "trabalhos/")
     const TRABALHOS = [
-      // Quando salvar o do 1° Bimestre em PDF, basta remover "//" da linha abaixo:
-      // { ano: 2026, bimestre: "1° Bim.", titulo: "Trabalho do 1° Bimestre", arquivo: "trabalhos/2026-TRAB-1B-EC.pdf" },
+      { ano: 2026, bimestre: "1° Bim.", titulo: "Trabalho do 1° Bimestre", arquivo: "trabalhos/2026-TRAB-1B-EC.pdf" },
       { ano: 2026, bimestre: "2° Bim.", titulo: "Trabalho do 2° Bimestre", arquivo: "trabalhos/2026-TRAB-2B-EC.pdf" },
       { ano: 2026, bimestre: "3° Bim.", titulo: "Trabalho do 3° Bimestre", arquivo: "trabalhos/2026-TRAB-3B-EC.pdf" },
       { ano: 2026, bimestre: "4° Bim.", titulo: "Trabalho do 4° Bimestre", arquivo: "trabalhos/2026-TRAB-4B-EC.pdf" },
     ];
 
-    // 6) PROVAS EM PDF (coloque os PDFs na pasta "provas/")
+    // 6) PROVAS EM PDF (pasta "provas/")
     const PROVAS = [
-      // Exemplo:
-      // { ano: 2026, bimestre: "4° Bim.", titulo: "Avaliação do 4° Bimestre (Modelo A)", arquivo: "provas/prova-b4-a-2026.pdf" },
+      { ano: 2026, bimestre: "1° Bim.",      titulo: "Avaliação do 1° Bimestre — Modelo A",  arquivo: "provas/2026_B1_EC_A.pdf" },
+      { ano: 2026, bimestre: "1° Bim.",      titulo: "Avaliação do 1° Bimestre — Modelo B",  arquivo: "provas/2026_B1_EC_B.pdf" },
+      { ano: 2026, bimestre: "2° Bim.",      titulo: "Avaliação do 2° Bimestre — Modelo A",  arquivo: "provas/2026_B2_EC_A.pdf" },
+      { ano: 2026, bimestre: "2° Bim.",      titulo: "Avaliação do 2° Bimestre — Modelo B",  arquivo: "provas/2026_B2_EC_B.pdf" },
+      { ano: 2026, bimestre: "Rec. 1° Sem.", titulo: "Recuperação do 1° Semestre — Modelo A", arquivo: "provas/2026_REC1_EC_A.pdf" },
+      { ano: 2026, bimestre: "Rec. 1° Sem.", titulo: "Recuperação do 1° Semestre — Modelo B", arquivo: "provas/2026_REC1_EC_B.pdf" },
+      { ano: 2026, bimestre: "3° Bim.",      titulo: "Avaliação do 3° Bimestre — Modelo A",  arquivo: "provas/2026_B3_EC_A.pdf" },
+      { ano: 2026, bimestre: "3° Bim.",      titulo: "Avaliação do 3° Bimestre — Modelo B",  arquivo: "provas/2026_B3_EC_B.pdf" },
+      { ano: 2026, bimestre: "4° Bim.",      titulo: "Avaliação do 4° Bimestre — Modelo A",  arquivo: "provas/2026_B4_EC_A.pdf" },
+      { ano: 2026, bimestre: "4° Bim.",      titulo: "Avaliação do 4° Bimestre — Modelo B",  arquivo: "provas/2026_B4_EC_B.pdf" },
+      { ano: 2026, bimestre: "Rec. 2° Sem.", titulo: "Recuperação do 2° Semestre",           arquivo: "provas/2026_REC2_EC.pdf" },
     ];
 
     // 6) GABARITOS INTERATIVOS (organizados por ano e com separação leve entre bimestres)
@@ -555,7 +561,7 @@
       document.querySelectorAll(".painel").forEach(p => p.classList.toggle("ativo", p.id === "painel-" + nome));
     }
 
-    (function init() {
+    function renderTudo() {
       renderListaPorAno(AULAS_PDF, "conteudo-aulas", "Aulas PDF", "Abrir PDF", true);
       renderVideos(AULAS_VIDEO);
       renderListaPorAno(APOSTILAS, "conteudo-apostila", "apostila", "Abrir PDF", true);
@@ -571,6 +577,57 @@
       document.getElementById("cnt-trabalhos").textContent = TRABALHOS.length;
       document.getElementById("cnt-provas").textContent = PROVAS.length;
       document.getElementById("cnt-gabaritos").textContent = GABARITOS.length;
+    }
+
+    // Sincronização automática: detecta qualquer novo arquivo subido nas pastas do GitHub
+    async function sincronizarComGitHub() {
+      try {
+        const resp = await fetch("https://api.github.com/repos/CelsoJoseSoares/Estabilidade-das-construcoes/git/trees/main?recursive=1");
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (!data.tree) return;
+
+        const mapa = [
+          { pasta: "Aulas PDF/", lista: AULAS_PDF, ext: ".pdf", bimPadrao: "Aula" },
+          { pasta: "aulas/",     lista: AULAS_PDF, ext: ".pdf", bimPadrao: "Aula" },
+          { pasta: "apostila/",  lista: APOSTILAS, ext: ".pdf", bimPadrao: "Geral" },
+          { pasta: "listas/",    lista: LISTAS,    ext: ".pdf", bimPadrao: "Lista" },
+          { pasta: "trabalhos/", lista: TRABALHOS, ext: ".pdf", bimPadrao: "Trabalho" },
+          { pasta: "provas/",    lista: PROVAS,    ext: ".pdf", bimPadrao: "Prova" },
+          { pasta: "gabaritos/", lista: GABARITOS, ext: ".html", bimPadrao: "Gabarito" },
+        ];
+
+        let adicionou = false;
+        data.tree.filter(item => item.type === "blob").forEach(item => {
+          const alvo = mapa.find(m => item.path.startsWith(m.pasta) && item.path.toLowerCase().endsWith(m.ext));
+          if (!alvo) return;
+          if (alvo.lista.some(x => x.arquivo === item.path)) return;
+
+          const nomeBase = item.path.slice(alvo.pasta.length).replace(/\.(pdf|html)$/i, "");
+          const mAno = nomeBase.match(/(20\d{2})/);
+          const ano = mAno ? parseInt(mAno[1], 10) : new Date().getFullYear();
+
+          let bim = alvo.bimPadrao;
+          const mBim = nomeBase.match(/(?:^|[_ -])(?:B([1-4])|([1-4])B)(?:$|[_ -])/i);
+          if (mBim) bim = `${mBim[1] || mBim[2]}° Bim.`;
+          else if (/rec\s*1/i.test(nomeBase)) bim = "Rec. 1° Sem.";
+          else if (/rec\s*2/i.test(nomeBase)) bim = "Rec. 2° Sem.";
+          else if (/aula\s*(\d+)/i.test(nomeBase)) bim = `Aula ${nomeBase.match(/aula\s*(\d+)/i)[1]}`;
+
+          const tituloLimpo = nomeBase.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+          alvo.lista.push({ ano, bimestre: bim, titulo: tituloLimpo, arquivo: item.path });
+          adicionou = true;
+        });
+
+        if (adicionou) renderTudo();
+      } catch (_) {
+        // Se estiver offline ou sem acesso à API, mantém a lista local normalmente
+      }
+    }
+
+    (function init() {
+      renderTudo();
+      sincronizarComGitHub();
 
       document.querySelectorAll(".aba-btn").forEach(btn => {
         btn.addEventListener("click", () => {
