@@ -1,0 +1,1636 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabarito Personalizado — Estabilidade das Construções (IFRO)</title>
+  <style>
+    :root {
+      --if-verde: #237337;
+      --if-verde-escuro: #195528;
+      --if-verde-claro: #edf6ef;
+      --if-verde-borda: #b7d8bf;
+      --texto: #1f2937;
+      --texto-sec: #4b5563;
+      --fundo: #f3f5f7;
+      --cartao: #ffffff;
+      --borda: #d1d5db;
+      --azul: #2563eb;
+      --laranja: #ea580c;
+      --teal: #0d9488;
+      --vermelho: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--fundo);
+      color: var(--texto);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .nav-voltar {
+      margin-bottom: 12px;
+    }
+
+    .nav-voltar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--if-verde-escuro);
+      text-decoration: none;
+      background: var(--cartao);
+      border: 1px solid var(--if-verde-borda);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .nav-voltar a:hover {
+      background: var(--if-verde-claro);
+    }
+
+    /* Cabeçalho */
+    header.cabecalho {
+      background: var(--cartao);
+      border-top: 6px solid var(--if-verde);
+      border-radius: 10px;
+      padding: 22px 24px 18px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .instituicao {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--texto);
+    }
+
+    .subinfo {
+      font-size: 0.92rem;
+      color: var(--texto-sec);
+      margin-top: 2px;
+    }
+
+    .titulo-prova {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--if-verde);
+      margin: 10px 0 4px;
+    }
+
+    .badge-gabarito {
+      display: inline-block;
+      background: var(--if-verde-claro);
+      color: var(--if-verde-escuro);
+      border: 1px solid var(--if-verde-borda);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Painel de Entrada */
+    .painel-entrada {
+      background: var(--cartao);
+      border: 1px solid var(--if-verde-borda);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .painel-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .campos-data {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .campo-grupo label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--texto);
+    }
+
+    .campo-grupo input {
+      width: 115px;
+      padding: 8px 12px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      border: 2px solid var(--if-verde-borda);
+      border-radius: 8px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .campo-grupo input:focus {
+      border-color: var(--if-verde);
+      box-shadow: 0 0 0 3px rgba(35, 115, 55, 0.15);
+    }
+
+    .acoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-verde {
+      background: var(--if-verde);
+      color: #fff;
+    }
+
+    .btn-verde:hover {
+      background: var(--if-verde-escuro);
+    }
+
+    .btn-sec {
+      background: #f3f4f6;
+      color: var(--texto);
+      border-color: var(--borda);
+    }
+
+    .btn-sec:hover {
+      background: #e5e7eb;
+    }
+
+    .alerta-data {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .alerta-data.erro {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .alerta-data.aviso {
+      display: block;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    /* Cartões de Cargas F1, F2, F3 */
+    .cargas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .carga-card {
+      background: var(--if-verde-claro);
+      border: 1px solid var(--if-verde-borda);
+      border-radius: 8px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .carga-formula {
+      font-size: 0.84rem;
+      color: var(--texto-sec);
+    }
+
+    .carga-valor {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      margin-top: 2px;
+    }
+
+    /* Convenções */
+    .convencoes {
+      background: #f9fafb;
+      border: 1px solid var(--borda);
+      border-left: 4px solid var(--if-verde);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: var(--texto-sec);
+      margin-bottom: 18px;
+    }
+
+    .convencoes strong {
+      color: var(--texto);
+    }
+
+    /* Cartão de Questão */
+    .questao-card {
+      background: var(--cartao);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e5e7eb;
+    }
+
+    .questao-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--if-verde-claro);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .questao-titulo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--if-verde);
+      margin: 0;
+    }
+
+    .questao-pontos {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--texto-sec);
+      background: #f3f4f6;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .enunciado {
+      font-size: 0.96rem;
+      margin: 0 0 14px;
+    }
+
+    /* Figuras SVG */
+    .figura-box {
+      background: #fcfdfd;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px 8px 8px;
+      margin: 12px 0 18px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .figura-legenda {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--texto-sec);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .figura-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Itens da Resolução */
+    .resolucao-bloco {
+      background: var(--if-verde-claro);
+      border: 1px solid var(--if-verde-borda);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .resolucao-titulo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-solucao {
+      background: #ffffff;
+      border: 1px solid #d9eadc;
+      border-radius: 7px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .item-solucao:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .item-cabecalho strong {
+      color: var(--if-verde-escuro);
+      font-size: 0.96rem;
+    }
+
+    .item-pts {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--texto-sec);
+    }
+
+    .passos {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.93rem;
+    }
+
+    .passos li {
+      margin-bottom: 6px;
+    }
+
+    .passos li:last-child {
+      margin-bottom: 0;
+    }
+
+    .destaque-res {
+      display: inline-block;
+      background: var(--if-verde-claro);
+      color: var(--if-verde-escuro);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--if-verde-borda);
+    }
+
+    /* Matemática / Frações */
+    .math {
+      font-family: "Cambria Math", "STIX Two Math", Georgia, serif;
+      font-style: italic;
+    }
+
+    .math-rm {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-style: normal;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.15;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid var(--texto);
+      padding: 0 4px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 4px 0;
+    }
+
+    /* Quadro-Resumo */
+    .tabela-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table.resumo {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.resumo th {
+      background: var(--if-verde);
+      color: #fff;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+    }
+
+    table.resumo td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+    }
+
+    table.resumo tr.grupo-q td {
+      background: var(--if-verde-claro);
+      color: var(--if-verde-escuro);
+      font-weight: 700;
+      border-top: 1px solid var(--if-verde-borda);
+      border-bottom: 1px solid var(--if-verde-borda);
+    }
+
+    table.resumo td:first-child {
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      white-space: nowrap;
+    }
+
+    table.resumo td:nth-child(2) {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--texto-sec);
+    }
+
+    .mini-diags {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .cortes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .corte-card {
+      background: #fcfdfd;
+      border: 1px solid #d9eadc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .corte-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .corte-titulo {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .corte-lado {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--if-verde-claro);
+      color: var(--if-verde-escuro);
+      border: 1px solid var(--if-verde-borda);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .corte-card svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      margin: 4px auto;
+    }
+
+    .corte-conta {
+      font-size: 0.87rem;
+      border-top: 1px dashed #d1d5db;
+      padding-top: 6px;
+      margin-top: 6px;
+      color: var(--texto);
+    }
+
+    .bloco-eq {
+      background: #f9fafb;
+      border-left: 3px solid var(--if-verde);
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 4px 0 8px;
+      font-size: 0.91rem;
+    }
+
+    footer.rodape {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--texto-sec);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .cargas-grid,
+      .mini-diags,
+      .cortes-grid {
+        grid-template-columns: 1fr;
+      }
+      .questao-card {
+        padding: 16px 14px;
+      }
+      .resolucao-bloco {
+        padding: 12px 10px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .acoes,
+      .nao-imprimir {
+        display: none !important;
+      }
+      header.cabecalho,
+      .painel-entrada,
+      .questao-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .questao-card {
+        break-inside: avoid-page;
+      }
+      .campo-grupo input {
+        border: 1px solid #999;
+      }
+      .quebra-pagina {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-voltar nao-imprimir">
+      <a href="../index.html#gabaritos">&larr; Voltar para todos os gabaritos</a>
+    </nav>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+      <div class="instituicao">Instituto Federal de Rondônia &mdash; <em>Campus</em> Porto Velho Calama</div>
+      <div class="subinfo">Curso Técnico em Edificações &ndash; 2° ano &nbsp;|&nbsp; Disciplina: Estabilidade das Construções &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
+      <div class="titulo-prova">Avaliação de Recuperação do 2° Semestre &ndash; 2026</div>
+      <span class="badge-gabarito">Gabarito Personalizado Interativo &bull; Total: 97 pontos</span>
+    </header>
+
+    <!-- ENTRADA DA DATA DE NASCIMENTO -->
+    <section class="painel-entrada">
+      <div class="painel-topo">
+        <div class="campos-data">
+          <div class="campo-grupo">
+            <label for="input-dia">Dia de nascimento (<span class="math">D</span>)</label>
+            <input type="number" id="input-dia" min="1" max="31" value="24" inputmode="numeric" />
+          </div>
+          <div class="campo-grupo">
+            <label for="input-mes">Mês de nascimento (<span class="math">M</span>)</label>
+            <input type="number" id="input-mes" min="1" max="12" value="11" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="acoes">
+          <button type="button" class="btn btn-sec" id="btn-link" title="Copiar link com esta data">Copiar link desta data</button>
+          <button type="button" class="btn btn-verde" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+
+      <div id="alerta-data" class="alerta-data"></div>
+
+      <div class="cargas-grid">
+        <div class="carga-card">
+          <div class="carga-formula"><span class="math">F</span><sub>1</sub> = 2<span class="math">D</span></div>
+          <div class="carga-valor" id="val-F1">—</div>
+        </div>
+        <div class="carga-card">
+          <div class="carga-formula"><span class="math">F</span><sub>2</sub> = 2<span class="math">M</span></div>
+          <div class="carga-valor" id="val-F2">—</div>
+        </div>
+        <div class="carga-card">
+          <div class="carga-formula"><span class="math">F</span><sub>3</sub> = 4<span class="math">M</span></div>
+          <div class="carga-valor" id="val-F3">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVENÇÕES -->
+    <div class="convencoes">
+      <strong>Convenções adotadas:</strong><br/>
+      &bull; <strong>Reações de apoio:</strong> &sum;<span class="math">F<sub>y</sub></span> = 0 com <strong>para cima positivo (&uarr; +)</strong>; &sum;<span class="math">F<sub>x</sub></span> = 0 com <strong>para a direita positivo (&rarr; +)</strong>; &sum;<span class="math">M</span> = 0 com <strong>anti-horário positivo (&#8634; +)</strong>.<br/>
+      &bull; <strong>Cálculo de momentos pelo corte da seção:</strong> olhando pelo <strong>lado esquerdo</strong> do corte, adota-se <strong>sentido horário positivo (&#8635; +)</strong>; olhando pelo <strong>lado direito</strong>, adota-se <strong>sentido anti-horário positivo (&#8634; +)</strong>.<br/>
+      &bull; <strong>Diagramas:</strong> normal (<span class="math">N</span>) positivo de tração; cortante (<span class="math">V</span>) positivo para cima à esquerda da seção; momento fletor (<span class="math">M</span>) positivo desenhado <strong>para baixo</strong>.
+    </div>
+
+    <div id="conteudo-gabarito">
+      <!-- ==================== QUESTÃO 1 ==================== -->
+      <article class="questao-card">
+        <div class="questao-header">
+          <h2 class="questao-titulo">Questão 1 &mdash; Viga biapoiada com cargas concentradas</h2>
+          <span class="questao-pontos">40 pontos</span>
+        </div>
+        <p class="enunciado">
+          A viga biapoiada abaixo, com apoio fixo em <span class="math">A</span> e apoio móvel em <span class="math">B</span>, recebe as cargas verticais <span class="math">F</span><sub>3</sub> em <span class="math">C</span> e <span class="math">F</span><sub>2</sub> em <span class="math">D</span> e a carga horizontal <span class="math">F</span><sub>1</sub> em <span class="math">B</span>, que traciona a viga.
+        </p>
+
+        <div class="figura-box">
+          <div class="figura-legenda">Esquema estrutural e Diagrama de Corpo Livre (DCL) &mdash; Questão 1</div>
+          <div id="svg-q1-viga"></div>
+        </div>
+
+        <div class="resolucao-bloco">
+          <div class="resolucao-titulo">Resolução Completa &mdash; Questão 1</div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>a) Reações de apoio</strong>
+              <span class="item-pts">[8 pts]</span>
+            </div>
+            <div id="q1-a"></div>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>b) Momento fletor nos pontos A, C, D e B (pelo corte da seção)</strong>
+              <span class="item-pts">[8 pts]</span>
+            </div>
+            <div id="q1-b"></div>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>c) Esforço normal (N)</strong>
+              <span class="item-pts">[6 pts]</span>
+            </div>
+            <div id="q1-c" style="font-size:0.93rem;"></div>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>d) Esforço cortante (V)</strong>
+              <span class="item-pts">[8 pts]</span>
+            </div>
+            <ul class="passos" id="q1-d"></ul>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>e) Momento fletor (M) e diagramas</strong>
+              <span class="item-pts">[10 pts]</span>
+            </div>
+            <div id="q1-e" style="font-size:0.93rem; margin-bottom: 10px;"></div>
+            <div class="figura-box" style="margin: 8px 0 0;">
+              <div class="figura-legenda">Diagramas de Esforços Solicitantes (N, V, M) &mdash; Questão 1</div>
+              <div id="svg-q1-diags"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== QUESTÃO 2 ==================== -->
+      <article class="questao-card quebra-pagina">
+        <div class="questao-header">
+          <h2 class="questao-titulo">Questão 2 &mdash; Viga com balanço e carga distribuída</h2>
+          <span class="questao-pontos">57 pontos</span>
+        </div>
+        <p class="enunciado">
+          A viga abaixo, com apoio móvel em <span class="math">A</span>, apoio fixo em <span class="math">B</span> e balanço <span class="math">BD</span>, recebe uma carga distribuída <span class="math">q = F</span><sub>2</sub> (em kN/m) no vão <span class="math">AB</span>, a carga horizontal <span class="math">F</span><sub>1</sub> em <span class="math">A</span> e a carga vertical <span class="math">F</span><sub>3</sub> na extremidade <span class="math">D</span>. A seção <span class="math">C</span> fica a 4&nbsp;m de <span class="math">A</span>.
+        </p>
+
+        <div class="figura-box">
+          <div class="figura-legenda">Esquema estrutural e Diagrama de Corpo Livre (DCL) &mdash; Questão 2</div>
+          <div id="svg-q2-viga"></div>
+        </div>
+
+        <div class="resolucao-bloco">
+          <div class="resolucao-titulo">Resolução Completa &mdash; Questão 2</div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>a) Reações de apoio</strong>
+              <span class="item-pts">[12 pts]</span>
+            </div>
+            <div id="q2-a"></div>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>b) Momento fletor nos pontos A, B, C e máximo positivo (pelo corte da seção)</strong>
+              <span class="item-pts">[9 pts]</span>
+            </div>
+            <div id="q2-b"></div>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>c) Esforço normal (N)</strong>
+              <span class="item-pts">[8 pts]</span>
+            </div>
+            <div id="q2-c" style="font-size:0.93rem;"></div>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>d) Esforço cortante (V)</strong>
+              <span class="item-pts">[12 pts]</span>
+            </div>
+            <ul class="passos" id="q2-d"></ul>
+          </div>
+
+          <div class="item-solucao">
+            <div class="item-cabecalho">
+              <strong>e) Momento fletor (M) e diagramas</strong>
+              <span class="item-pts">[16 pts]</span>
+            </div>
+            <div id="q2-e" style="font-size:0.93rem; margin-bottom: 10px;"></div>
+            <div class="figura-box" style="margin: 8px 0 0;">
+              <div class="figura-legenda">Diagramas de Esforços Solicitantes (N, V, M) &mdash; Questão 2</div>
+              <div id="svg-q2-diags"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer class="rodape">
+      IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções &bull; Prof. Celso José Roberto Soares Júnior
+    </footer>
+  </div>
+
+  <script>
+    // Formatação numérica no padrão brasileiro (igual ao \nn do LaTeX: até 2 casas, sem zeros finais)
+    function fmt(val) {
+      if (Math.abs(val) < 1e-9) return "0";
+      const arred = Math.round(val * 100) / 100;
+      if (Object.is(arred, -0) || arred === 0) return "0";
+      let s = arred.toFixed(2).replace(/\.?0+$/, "");
+      return s.replace(".", ",");
+    }
+
+    function fmtSinal(val) {
+      const s = fmt(val);
+      if (val > 1e-9) return "+" + s;
+      return s;
+    }
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+
+    // Auxiliares SVG
+    function svgDefs(prefix) {
+      return `
+        <defs>
+          <pattern id="${prefix}-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#4b5563" stroke-width="1.2" />
+          </pattern>
+          <marker id="${prefix}-arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#1f2937" />
+          </marker>
+          <marker id="${prefix}-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#195528" />
+          </marker>
+          <marker id="${prefix}-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.2 L 10 5 L 0 8.8 z" fill="#b91c1c" />
+          </marker>
+          <marker id="${prefix}-arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 2 L 10 5 L 0 8 z" fill="#6b7280" />
+          </marker>
+        </defs>`;
+    }
+
+    function apoioFixoSVG(x, y, label, prefix) {
+      return `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,0 -13,22 13,22" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5"/>
+          <line x1="-20" y1="22" x2="20" y2="22" stroke="#1f2937" stroke-width="1.5"/>
+          <rect x="-20" y="22" width="40" height="8" fill="url(#${prefix}-hatch)"/>
+          <text x="19" y="16" font-size="14" font-weight="700" font-style="italic" fill="#111827">${label}</text>
+        </g>`;
+    }
+
+    function apoioMovelSVG(x, y, label) {
+      return `
+        <g transform="translate(${x},${y})">
+          <polygon points="0,0 -13,22 13,22" fill="#d1d5db" stroke="#1f2937" stroke-width="1.5"/>
+          <line x1="-18" y1="29" x2="18" y2="29" stroke="#1f2937" stroke-width="2.2"/>
+          <text x="19" y="16" font-size="14" font-weight="700" font-style="italic" fill="#111827">${label}</text>
+        </g>`;
+    }
+
+    function cotaHSVG(x1, x2, y, texto, prefix) {
+      const xm = (x1 + x2) / 2;
+      return `
+        <g>
+          <line x1="${x1}" y1="${y - 6}" x2="${x1}" y2="${y + 6}" stroke="#6b7280" stroke-width="1.1"/>
+          <line x1="${x2}" y1="${y - 6}" x2="${x2}" y2="${y + 6}" stroke="#6b7280" stroke-width="1.1"/>
+          <line x1="${x1 + 2}" y1="${y}" x2="${x2 - 2}" y2="${y}" stroke="#6b7280" stroke-width="1.1" marker-start="url(#${prefix}-arr-dim)" marker-end="url(#${prefix}-arr-dim)"/>
+          <text x="${xm}" y="${y + 15}" text-anchor="middle" font-size="12.5" fill="#374151">${texto}</text>
+        </g>`;
+    }
+
+    // ==================== SVG VIGA QUESTÃO 1 ====================
+    function renderVigaQ1(d) {
+      const p = "q1v";
+      const x0 = 110, sc = 78, yB = 98;
+      const xA = x0, xC = x0 + 2 * sc, xD = x0 + 4 * sc, xB = x0 + 6 * sc;
+
+      return `
+      <svg viewBox="0 0 700 225" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+        <!-- Barra -->
+        <line x1="${xA}" y1="${yB}" x2="${xB}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Apoios -->
+        ${apoioFixoSVG(xA, yB, "A", p)}
+        ${apoioMovelSVG(xB, yB, "B")}
+
+        <!-- Pontos C e D -->
+        <circle cx="${xC}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xC}" y="${yB + 19}" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#111827">C</text>
+        <circle cx="${xD}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xD}" y="${yB + 19}" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#111827">D</text>
+
+        <!-- Força F3 em C -->
+        <line x1="${xC}" y1="${yB - 62}" x2="${xC}" y2="${yB - 6}" stroke="#1f2937" stroke-width="2.2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xC}" y="${yB - 68}" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">F₃ = ${fmt(d.Fc)} kN</text>
+
+        <!-- Força F2 em D -->
+        <line x1="${xD}" y1="${yB - 54}" x2="${xD}" y2="${yB - 6}" stroke="#1f2937" stroke-width="2.2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xD}" y="${yB - 60}" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">F₂ = ${fmt(d.Fb)} kN</text>
+
+        <!-- Força F1 saindo de B -->
+        <line x1="${xB + 6}" y1="${yB}" x2="${xB + 58}" y2="${yB}" stroke="#1f2937" stroke-width="2.2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xB + 62}" y="${yB + 4}" text-anchor="start" font-size="13" font-weight="700" fill="#111827">F₁ = ${fmt(d.Fa)} kN</text>
+
+        <!-- Reações em verde (DCL) -->
+        <!-- Ax -->
+        <line x1="${xA - 10}" y1="${yB}" x2="${xA - 62}" y2="${yB}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA - 65}" y="${yB - 6}" text-anchor="end" font-size="12.5" font-weight="700" fill="#195528">Aₓ</text>
+        <text x="${xA - 65}" y="${yB + 10}" text-anchor="end" font-size="12" font-weight="600" fill="#195528">${fmt(d.Fa)} kN</text>
+
+        <!-- Ay -->
+        <line x1="${xA}" y1="${yB + 74}" x2="${xA}" y2="${yB + 35}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA}" y="${yB + 89}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#195528">Aᵧ = ${fmt(d.uVA)} kN</text>
+
+        <!-- By -->
+        <line x1="${xB}" y1="${yB + 74}" x2="${xB}" y2="${yB + 35}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xB}" y="${yB + 89}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#195528">Bᵧ = ${fmt(d.uVB)} kN</text>
+
+        <!-- Cotas -->
+        ${cotaHSVG(xA, xC, yB + 104, "2 m", p)}
+        ${cotaHSVG(xC, xD, yB + 104, "2 m", p)}
+        ${cotaHSVG(xD, xB, yB + 104, "2 m", p)}
+      </svg>`;
+    }
+
+    // ==================== SVG VIGA QUESTÃO 2 ====================
+    function renderVigaQ2(d) {
+      const p = "q2v";
+      const x0 = 115, sc = 64, yB = 104;
+      const xA = x0, xR = x0 + 3 * sc, xC = x0 + 4 * sc, xB = x0 + 6 * sc, xD = x0 + 8 * sc;
+
+      // Setas da carga distribuída
+      let arrows = "";
+      const nArr = 12;
+      for (let i = 0; i <= nArr; i++) {
+        const xi = xA + (xB - xA) * (i / nArr);
+        arrows += `<line x1="${xi}" y1="${yB - 42}" x2="${xi}" y2="${yB - 5}" stroke="#374151" stroke-width="1.3" marker-end="url(#${p}-arr-dark)"/>`;
+      }
+
+      return `
+      <svg viewBox="0 0 720 232" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+
+        <!-- Carga distribuída -->
+        <rect x="${xA}" y="${yB - 42}" width="${xB - xA}" height="42" fill="#237337" fill-opacity="0.06"/>
+        <line x1="${xA}" y1="${yB - 42}" x2="${xB}" y2="${yB - 42}" stroke="#1f2937" stroke-width="1.8"/>
+        ${arrows}
+        <text x="${(xA + xB) / 2}" y="${yB - 50}" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">q = F₂ = ${fmt(d.Fb)} kN/m</text>
+
+        <!-- Resultante R (tracejada em vermelho discreto) -->
+        <line x1="${xR}" y1="${yB - 86}" x2="${xR}" y2="${yB - 59}" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#${p}-arr-red)"/>
+        <text x="${xR}" y="${yB - 91}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">R = 6q = ${fmt(d.dR)} kN (x = 3 m)</text>
+
+        <!-- Barra -->
+        <line x1="${xA}" y1="${yB}" x2="${xD}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Apoios -->
+        ${apoioMovelSVG(xA, yB, "A")}
+        ${apoioFixoSVG(xB, yB, "B", p)}
+
+        <!-- Seção C -->
+        <line x1="${xC}" y1="${yB - 22}" x2="${xC}" y2="${yB + 22}" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>
+        <text x="${xC + 10}" y="${yB + 24}" font-size="13.5" font-weight="700" font-style="italic" fill="#b91c1c">C</text>
+
+        <!-- Ponto D -->
+        <circle cx="${xD}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xD}" y="${yB + 20}" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#111827">D</text>
+
+        <!-- Força F1 em A (para a direita) -->
+        <line x1="${xA - 62}" y1="${yB}" x2="${xA - 7}" y2="${yB}" stroke="#1f2937" stroke-width="2.2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xA - 66}" y="${yB - 5}" text-anchor="end" font-size="12.5" font-weight="700" fill="#111827">F₁</text>
+        <text x="${xA - 66}" y="${yB + 11}" text-anchor="end" font-size="12" font-weight="600" fill="#111827">${fmt(d.Fa)} kN</text>
+
+        <!-- Força F3 em D -->
+        <line x1="${xD}" y1="${yB - 60}" x2="${xD}" y2="${yB - 6}" stroke="#1f2937" stroke-width="2.2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xD}" y="${yB - 66}" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">F₃ = ${fmt(d.Fc)} kN</text>
+
+        <!-- Reações em verde (DCL) -->
+        <!-- Ay -->
+        <line x1="${xA}" y1="${yB + 74}" x2="${xA}" y2="${yB + 35}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA}" y="${yB + 89}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#195528">Aᵧ = ${fmt(d.dVA)} kN</text>
+
+        <!-- By -->
+        <line x1="${xB}" y1="${yB + 74}" x2="${xB}" y2="${yB + 35}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xB}" y="${yB + 89}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#195528">Bᵧ = ${fmt(d.dVB)} kN</text>
+
+        <!-- Bx (para a esquerda em B) -->
+        <line x1="${xB - 14}" y1="${yB + 14}" x2="${xB - 58}" y2="${yB + 14}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xB - 62}" y="${yB + 18}" text-anchor="end" font-size="12" font-weight="700" fill="#195528">Bₓ = ${fmt(d.Fa)} kN</text>
+
+        <!-- Cotas -->
+        ${cotaHSVG(xA, xC, yB + 104, "4 m", p)}
+        ${cotaHSVG(xC, xB, yB + 104, "2 m", p)}
+        ${cotaHSVG(xB, xD, yB + 104, "2 m", p)}
+      </svg>`;
+    }
+
+    // ==================== SVG DIAGRAMAS QUESTÃO 1 ====================
+    function renderDiagsQ1(d) {
+      const x0 = 115, sc = 85;
+      const xA = x0, xC = x0 + 2 * sc, xD = x0 + 4 * sc, xB = x0 + 6 * sc;
+      const yN = 68, yV = 185, yM = 305;
+      const amp = 42;
+
+      const sN = amp / d.Fa;
+      const sV = amp / Math.max(Math.abs(d.uVA), Math.abs(d.uVB), Math.abs(d.uVcd));
+      const sM = amp / Math.max(Math.abs(d.uMC), Math.abs(d.uMD));
+
+      // Nota: em SVG, y cresce para baixo.
+      // Para N e V: positivo vai para CIMA => y - val*s
+      // Para M: positivo vai para BAIXO => y + val*s
+      const ny = yN - d.Fa * sN;
+
+      const vy1 = yV - d.uVA * sV;
+      const vy2 = yV - d.uVcd * sV;
+      const vy3 = yV - (-d.uVB) * sV;
+
+      const myC = yM + d.uMC * sM;
+      const myD = yM + d.uMD * sM;
+
+      return `
+      <svg viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg">
+        <!-- Linhas guia -->
+        ${[
+          { x: xA, l: "A" },
+          { x: xC, l: "C" },
+          { x: xD, l: "D" },
+          { x: xB, l: "B" }
+        ].map(g => `
+          <line x1="${g.x}" y1="22" x2="${g.x}" y2="372" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="${g.x}" y="15" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#4b5563">${g.l}</text>
+        `).join("")}
+
+        <!-- NORMAL -->
+        <polygon points="${xA},${yN} ${xA},${ny} ${xB},${ny} ${xB},${yN}" fill="#2563eb" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="1.8"/>
+        <line x1="${xA}" y1="${yN}" x2="${xB}" y2="${yN}" stroke="#111827" stroke-width="2"/>
+        <text x="${xA - 12}" y="${yN + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#111827">N (kN)</text>
+        <text x="${(xA + xB) / 2}" y="${ny - 6}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">+${fmt(d.Fa)} (tração)</text>
+        <text x="${(xA + xB) / 2}" y="${(yN + ny) / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">+</text>
+
+        <!-- CORTANTE -->
+        <polygon points="${xA},${yV} ${xA},${vy1} ${xC},${vy1} ${xC},${yV}" fill="#ea580c" fill-opacity="0.2" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="${xC},${yV} ${xC},${vy2} ${xD},${vy2} ${xD},${yV}" fill="#ea580c" fill-opacity="0.2" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="${xD},${yV} ${xD},${vy3} ${xB},${vy3} ${xB},${yV}" fill="#ea580c" fill-opacity="0.2" stroke="#c2410c" stroke-width="1.8"/>
+        <line x1="${xA}" y1="${yV}" x2="${xB}" y2="${yV}" stroke="#111827" stroke-width="2"/>
+        <text x="${xA - 12}" y="${yV + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#111827">V (kN)</text>
+
+        <text x="${(xA + xC) / 2}" y="${vy1 - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">+${fmt(d.uVA)}</text>
+        <text x="${(xC + xD) / 2}" y="${vy2 + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">${fmt(d.uVcd)}</text>
+        <text x="${(xD + xB) / 2}" y="${vy3 + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">${fmt(-d.uVB)}</text>
+
+        <!-- MOMENTO FLETOR (positivo para baixo) -->
+        <polygon points="${xA},${yM} ${xC},${myC} ${xD},${myD} ${xB},${yM}" fill="#0d9488" fill-opacity="0.2" stroke="#0f766e" stroke-width="1.8"/>
+        <line x1="${xA}" y1="${yM}" x2="${xB}" y2="${yM}" stroke="#111827" stroke-width="2"/>
+        <text x="${xA - 12}" y="${yM + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#111827">M (kN·m)</text>
+        <text x="${xA - 6}" y="${yM - 6}" text-anchor="end" font-size="11" fill="#4b5563">0</text>
+        <text x="${xB + 6}" y="${yM - 6}" text-anchor="start" font-size="11" fill="#4b5563">0</text>
+
+        <circle cx="${xC}" cy="${myC}" r="3.2" fill="#0f766e"/>
+        <text x="${xC}" y="${myC + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">${fmt(d.uMC)} (Mₘₐₓ)</text>
+
+        <circle cx="${xD}" cy="${myD}" r="3.2" fill="#0f766e"/>
+        <text x="${xD}" y="${myD + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">${fmt(d.uMD)}</text>
+        <text x="${(xC + xD) / 2}" y="${yM + 22}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">+</text>
+      </svg>`;
+    }
+
+    // ==================== SVG DIAGRAMAS QUESTÃO 2 ====================
+    function renderDiagsQ2(d) {
+      const x0 = 115, sc = 65;
+      const xA = x0,
+            xXo = x0 + d.dxo * sc,
+            xC = x0 + 4 * sc,
+            xXz = x0 + d.dxz * sc,
+            xB = x0 + 6 * sc,
+            xD = x0 + 8 * sc;
+
+      const yN = 62, yV = 188, yM = 325;
+      const amp = 44;
+
+      const sN = 36 / d.Fa;
+      const sV = amp / Math.max(Math.abs(d.dVA), Math.abs(d.dVBe), Math.abs(d.Fc));
+      const sM = amp / Math.max(Math.abs(d.dMmax), Math.abs(d.dMB));
+
+      // Normal: -Fa (para baixo)
+      const ny = yN - (-d.Fa) * sN;
+
+      // Cortante
+      const vyA = yV - d.dVA * sV;
+      const vyBe = yV - d.dVBe * sV;
+      const vyBd = yV - d.Fc * sV;
+
+      // Momento: parábola em AB (positivo para baixo => yM + M*sM)
+      const ptsM = [`${xA},${yM}`];
+      const steps = 40;
+      for (let i = 0; i <= steps; i++) {
+        const xm = (6 * i) / steps;
+        const mVal = d.dVA * xm - (d.Fb * xm * xm) / 2;
+        ptsM.push(`${(x0 + xm * sc).toFixed(1)},${(yM + mVal * sM).toFixed(1)}`);
+      }
+      ptsM.push(`${xB},${yM}`);
+
+      const myMax = yM + d.dMmax * sM;
+      const myC = yM + d.dMC * sM;
+      const myB = yM + d.dMB * sM; // negativo => acima do eixo
+
+      return `
+      <svg viewBox="0 0 700 412" xmlns="http://www.w3.org/2000/svg">
+        <!-- Linhas guia -->
+        ${[
+          { x: xA, l: "A" },
+          { x: xXo, l: "x₀" },
+          { x: xC, l: "C" },
+          { x: xB, l: "B" },
+          { x: xD, l: "D" }
+        ].map(g => `
+          <line x1="${g.x}" y1="22" x2="${g.x}" y2="392" stroke="#9ca3af" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="${g.x}" y="15" text-anchor="middle" font-size="12.5" font-weight="700" font-style="italic" fill="#4b5563">${g.l}</text>
+        `).join("")}
+
+        <!-- NORMAL -->
+        <polygon points="${xA},${yN} ${xA},${ny} ${xB},${ny} ${xB},${yN}" fill="#2563eb" fill-opacity="0.18" stroke="#1d4ed8" stroke-width="1.8"/>
+        <line x1="${xA}" y1="${yN}" x2="${xD}" y2="${yN}" stroke="#111827" stroke-width="2"/>
+        <text x="${xA - 12}" y="${yN + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#111827">N (kN)</text>
+        <text x="${(xA + xB) / 2}" y="${ny + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">${fmt(-d.Fa)} (compressão)</text>
+        <text x="${(xA + xB) / 2}" y="${(yN + ny) / 2 + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">&minus;</text>
+        <text x="${(xB + xD) / 2}" y="${yN - 6}" text-anchor="middle" font-size="11.5" fill="#4b5563">0</text>
+
+        <!-- CORTANTE -->
+        <polygon points="${xA},${yV} ${xA},${vyA} ${xXo},${yV}" fill="#ea580c" fill-opacity="0.2" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="${xXo},${yV} ${xB},${vyBe} ${xB},${yV}" fill="#ea580c" fill-opacity="0.2" stroke="#c2410c" stroke-width="1.8"/>
+        <polygon points="${xB},${yV} ${xB},${vyBd} ${xD},${vyBd} ${xD},${yV}" fill="#ea580c" fill-opacity="0.2" stroke="#c2410c" stroke-width="1.8"/>
+        <line x1="${xA}" y1="${yV}" x2="${xD}" y2="${yV}" stroke="#111827" stroke-width="2"/>
+        <text x="${xA - 12}" y="${yV + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#111827">V (kN)</text>
+
+        <text x="${xA + 5}" y="${vyA - 6}" text-anchor="start" font-size="12" font-weight="700" fill="#9a3412">+${fmt(d.dVA)}</text>
+        <circle cx="${xXo}" cy="${yV}" r="3" fill="#c2410c"/>
+        <text x="${xXo}" y="${yV - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="#9a3412">${fmt(d.dxo)} m</text>
+        <text x="${xB - 6}" y="${vyBe + 15}" text-anchor="end" font-size="12" font-weight="700" fill="#9a3412">${fmt(d.dVBe)}</text>
+        <text x="${(xB + xD) / 2}" y="${vyBd - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">+${fmt(d.Fc)}</text>
+
+        <!-- MOMENTO FLETOR (positivo para baixo) -->
+        <polygon points="${ptsM.join(" ")}" fill="#0d9488" fill-opacity="0.2" stroke="#0f766e" stroke-width="1.8"/>
+        <polygon points="${xB},${yM} ${xB},${myB} ${xD},${yM}" fill="#0d9488" fill-opacity="0.2" stroke="#0f766e" stroke-width="1.8"/>
+        <line x1="${xA}" y1="${yM}" x2="${xD}" y2="${yM}" stroke="#111827" stroke-width="2"/>
+        <text x="${xA - 12}" y="${yM + 4}" text-anchor="end" font-size="13" font-weight="700" fill="#111827">M (kN·m)</text>
+
+        <circle cx="${xXo}" cy="${myMax}" r="3.2" fill="#0f766e"/>
+        <text x="${xXo}" y="${myMax + 16}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">+${fmt(d.dMmax)} (M⁺ₘₐₓ)</text>
+
+        <circle cx="${xC}" cy="${myC}" r="3" fill="#0f766e"/>
+        <text x="${xC + 6}" y="${myC + 14}" text-anchor="start" font-size="11.5" font-weight="700" fill="#0f766e">${fmt(d.dMC)}</text>
+
+        <circle cx="${xXz}" cy="${yM}" r="3" fill="#0f766e"/>
+        <text x="${xXz - 4}" y="${yM - 8}" text-anchor="end" font-size="10.5" fill="#0f766e">x = ${fmt(d.dxz)} m</text>
+
+        <circle cx="${xB}" cy="${myB}" r="3.2" fill="#0f766e"/>
+        <text x="${xB}" y="${myB - 7}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">${fmt(d.dMB)}</text>
+        <text x="${xD + 6}" y="${yM + 4}" text-anchor="start" font-size="11" fill="#4b5563">0</text>
+      </svg>`;
+    }
+
+    // ==================== SVGs DOS CORTES DAS SEÇÕES ====================
+
+    // Q1 - Corte em C (lado esquerdo: trecho AC = 2 m)
+    function renderCorteQ1C(d) {
+      const p = "cq1c";
+      const xA = 90, xC = 250, yB = 78;
+      return `
+      <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+        <!-- Lado descartado (fantasma) -->
+        <line x1="${xC}" y1="${yB}" x2="325" y2="${yB}" stroke="#9ca3af" stroke-width="3.5" stroke-dasharray="6,4" opacity="0.45"/>
+        <!-- Barra mantida (AC) -->
+        <line x1="${xA}" y1="${yB}" x2="${xC}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <!-- Ponto A -->
+        <circle cx="${xA}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xA - 12}" y="${yB - 10}" text-anchor="end" font-size="13" font-weight="700" font-style="italic" fill="#111827">A</text>
+        <!-- Reação Ax -->
+        <line x1="${xA - 6}" y1="${yB}" x2="${xA - 52}" y2="${yB}" stroke="#195528" stroke-width="2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA - 56}" y="${yB + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#195528">Aₓ=${fmt(d.Fa)}</text>
+        <!-- Reação Ay -->
+        <line x1="${xA}" y1="${yB + 48}" x2="${xA}" y2="${yB + 7}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA}" y="${yB + 62}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#195528">Aᵧ = ${fmt(d.uVA)} kN</text>
+        <!-- Linha de corte em C -->
+        <line x1="${xC}" y1="${yB - 42}" x2="${xC}" y2="${yB + 42}" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,3"/>
+        <text x="${xC}" y="${yB - 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Corte em C</text>
+        <!-- Arco de convenção (horário +) -->
+        <path d="M ${xC - 16} ${yB - 22} A 22 22 0 0 1 ${xC - 16} ${yB + 22}" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xC + 10}" y="${yB - 12}" font-size="11.5" font-weight="700" fill="#0f766e">M<tspan dy="3" font-size="8.5">C</tspan></text>
+        <text x="${xC + 10}" y="${yB + 2}" font-size="10.5" fill="#0f766e">(horário +)</text>
+        <!-- Cota 2 m -->
+        ${cotaHSVG(xA, xC, yB + 72, "2 m", p)}
+      </svg>`;
+    }
+
+    // Q1 - Corte em D (lado direito: trecho DB = 2 m)
+    function renderCorteQ1D(d) {
+      const p = "cq1d";
+      const xD = 110, xB = 265, yB = 78;
+      return `
+      <svg viewBox="0 0 360 165" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+        <!-- Lado descartado (fantasma) -->
+        <line x1="35" y1="${yB}" x2="${xD}" y2="${yB}" stroke="#9ca3af" stroke-width="3.5" stroke-dasharray="6,4" opacity="0.45"/>
+        <!-- Barra mantida (DB) -->
+        <line x1="${xD}" y1="${yB}" x2="${xB}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <!-- Ponto B -->
+        <circle cx="${xB}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xB + 8}" y="${yB - 10}" font-size="13" font-weight="700" font-style="italic" fill="#111827">B</text>
+        <!-- Carga F1 em B -->
+        <line x1="${xB + 6}" y1="${yB}" x2="${xB + 50}" y2="${yB}" stroke="#1f2937" stroke-width="2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xB + 53}" y="${yB + 4}" font-size="11.5" font-weight="700" fill="#111827">F₁=${fmt(d.Fa)}</text>
+        <!-- Reação By -->
+        <line x1="${xB}" y1="${yB + 48}" x2="${xB}" y2="${yB + 7}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xB}" y="${yB + 62}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#195528">Bᵧ = ${fmt(d.uVB)} kN</text>
+        <!-- Linha de corte em D -->
+        <line x1="${xD}" y1="${yB - 42}" x2="${xD}" y2="${yB + 42}" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,3"/>
+        <text x="${xD}" y="${yB - 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Corte em D</text>
+        <!-- Arco de convenção (anti-horário +) -->
+        <path d="M ${xD + 16} ${yB - 22} A 22 22 0 0 0 ${xD + 16} ${yB + 22}" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xD - 10}" y="${yB - 12}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e">M<tspan dy="3" font-size="8.5">D</tspan></text>
+        <text x="${xD - 10}" y="${yB + 2}" text-anchor="end" font-size="10.5" fill="#0f766e">(anti-hor. +)</text>
+        <!-- Cota 2 m -->
+        ${cotaHSVG(xD, xB, yB + 72, "2 m", p)}
+      </svg>`;
+    }
+
+    // Q2 - Corte em C (lado esquerdo: trecho AC = 4 m)
+    function renderCorteQ2C(d) {
+      const p = "cq2c";
+      const xA = 85, xC = 265, xMid = (xA + xC) / 2, yB = 96;
+      const rAC = 4 * d.Fb;
+      let arrows = "";
+      for (let i = 0; i <= 8; i++) {
+        const xi = xA + (xC - xA) * (i / 8);
+        arrows += `<line x1="${xi}" y1="${yB - 32}" x2="${xi}" y2="${yB - 5}" stroke="#374151" stroke-width="1.2" marker-end="url(#${p}-arr-dark)"/>`;
+      }
+      return `
+      <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+        <!-- Lado descartado -->
+        <line x1="${xC}" y1="${yB}" x2="345" y2="${yB}" stroke="#9ca3af" stroke-width="3.5" stroke-dasharray="6,4" opacity="0.45"/>
+        <!-- Carga distribuída em AC -->
+        <rect x="${xA}" y="${yB - 32}" width="${xC - xA}" height="32" fill="#237337" fill-opacity="0.07"/>
+        <line x1="${xA}" y1="${yB - 32}" x2="${xC}" y2="${yB - 32}" stroke="#1f2937" stroke-width="1.6"/>
+        ${arrows}
+        <text x="${xMid}" y="${yB - 38}" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">q = ${fmt(d.Fb)} kN/m</text>
+        <!-- Resultante parcial R_AC -->
+        <line x1="${xMid}" y1="${yB - 72}" x2="${xMid}" y2="${yB - 48}" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#${p}-arr-red)"/>
+        <text x="${xMid}" y="${yB - 77}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">R<tspan dy="3" font-size="8.5">AC</tspan><tspan dy="-3"> = 4q = ${fmt(rAC)} kN</tspan></text>
+        <!-- Barra mantida -->
+        <line x1="${xA}" y1="${yB}" x2="${xC}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${xA}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xA - 10}" y="${yB - 10}" text-anchor="end" font-size="13" font-weight="700" font-style="italic" fill="#111827">A</text>
+        <!-- F1 em A -->
+        <line x1="${xA - 48}" y1="${yB}" x2="${xA - 6}" y2="${yB}" stroke="#1f2937" stroke-width="2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xA - 51}" y="${yB + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#111827">F₁</text>
+        <!-- Reação Ay -->
+        <line x1="${xA}" y1="${yB + 46}" x2="${xA}" y2="${yB + 7}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA}" y="${yB + 60}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#195528">Aᵧ = ${fmt(d.dVA)} kN</text>
+        <!-- Corte em C -->
+        <line x1="${xC}" y1="${yB - 42}" x2="${xC}" y2="${yB + 42}" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,3"/>
+        <text x="${xC}" y="${yB - 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Corte em C</text>
+        <text x="${xC + 8}" y="${yB - 6}" font-size="11" font-weight="700" fill="#0f766e">M<tspan dy="3" font-size="8">C</tspan></text>
+        <text x="${xC + 8}" y="${yB + 8}" font-size="10" fill="#0f766e">(horário +)</text>
+        <!-- Cotas: 2 m (braço de R_AC) e 4 m total -->
+        ${cotaHSVG(xMid, xC, yB + 26, "2 m (braço R)", p)}
+        ${cotaHSVG(xA, xC, yB + 70, "4 m", p)}
+      </svg>`;
+    }
+
+    // Q2 - Corte em B (lado direito: balanço BD = 2 m)
+    function renderCorteQ2B(d) {
+      const p = "cq2b";
+      const xB = 115, xD = 265, yB = 96;
+      return `
+      <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+        <!-- Lado descartado -->
+        <line x1="35" y1="${yB}" x2="${xB}" y2="${yB}" stroke="#9ca3af" stroke-width="3.5" stroke-dasharray="6,4" opacity="0.45"/>
+        <!-- Barra mantida (BD) -->
+        <line x1="${xB}" y1="${yB}" x2="${xD}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${xD}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xD + 8}" y="${yB + 16}" font-size="13" font-weight="700" font-style="italic" fill="#111827">D</text>
+        <!-- Carga F3 em D -->
+        <line x1="${xD}" y1="${yB - 54}" x2="${xD}" y2="${yB - 6}" stroke="#1f2937" stroke-width="2.2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xD}" y="${yB - 60}" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">F₃ = ${fmt(d.Fc)} kN</text>
+        <!-- Corte em B -->
+        <line x1="${xB}" y1="${yB - 42}" x2="${xB}" y2="${yB + 42}" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,3"/>
+        <text x="${xB}" y="${yB - 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Corte em B</text>
+        <!-- Convenção direita (anti-horário +) -->
+        <path d="M ${xB + 16} ${yB - 20} A 20 20 0 0 0 ${xB + 16} ${yB + 20}" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#${p}-arr-dark)"/>
+        <text x="${xB - 10}" y="${yB - 8}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e">M<tspan dy="3" font-size="8.5">B</tspan></text>
+        <text x="${xB - 10}" y="${yB + 6}" text-anchor="end" font-size="10" fill="#0f766e">(anti-hor. +)</text>
+        <!-- Cota 2 m -->
+        ${cotaHSVG(xB, xD, yB + 70, "2 m", p)}
+      </svg>`;
+    }
+
+    // Q2 - Corte em x0 (ponto de cortante nulo, lado esquerdo)
+    function renderCorteQ2Max(d) {
+      const p = "cq2m";
+      const xA = 85, x0c = 265, xMid = (xA + x0c) / 2, yB = 96;
+      const r0 = d.Fb * d.dxo;
+      let arrows = "";
+      for (let i = 0; i <= 7; i++) {
+        const xi = xA + (x0c - xA) * (i / 7);
+        arrows += `<line x1="${xi}" y1="${yB - 32}" x2="${xi}" y2="${yB - 5}" stroke="#374151" stroke-width="1.2" marker-end="url(#${p}-arr-dark)"/>`;
+      }
+      return `
+      <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+        ${svgDefs(p)}
+        <!-- Lado descartado -->
+        <line x1="${x0c}" y1="${yB}" x2="345" y2="${yB}" stroke="#9ca3af" stroke-width="3.5" stroke-dasharray="6,4" opacity="0.45"/>
+        <!-- Carga distribuída -->
+        <rect x="${xA}" y="${yB - 32}" width="${x0c - xA}" height="32" fill="#237337" fill-opacity="0.07"/>
+        <line x1="${xA}" y1="${yB - 32}" x2="${x0c}" y2="${yB - 32}" stroke="#1f2937" stroke-width="1.6"/>
+        ${arrows}
+        <text x="${xMid}" y="${yB - 38}" text-anchor="middle" font-size="11" font-weight="600" fill="#374151">q = ${fmt(d.Fb)} kN/m</text>
+        <!-- Resultante parcial R0 -->
+        <line x1="${xMid}" y1="${yB - 72}" x2="${xMid}" y2="${yB - 48}" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#${p}-arr-red)"/>
+        <text x="${xMid}" y="${yB - 77}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">R₀ = q·x₀ = ${fmt(r0)} kN</text>
+        <!-- Barra -->
+        <line x1="${xA}" y1="${yB}" x2="${x0c}" y2="${yB}" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${xA}" cy="${yB}" r="3.5" fill="#111827"/>
+        <text x="${xA - 10}" y="${yB - 10}" text-anchor="end" font-size="13" font-weight="700" font-style="italic" fill="#111827">A</text>
+        <!-- Reação Ay -->
+        <line x1="${xA}" y1="${yB + 46}" x2="${xA}" y2="${yB + 7}" stroke="#195528" stroke-width="2.2" marker-end="url(#${p}-arr-green)"/>
+        <text x="${xA}" y="${yB + 60}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#195528">Aᵧ = ${fmt(d.dVA)} kN</text>
+        <!-- Corte em x0 -->
+        <line x1="${x0c}" y1="${yB - 42}" x2="${x0c}" y2="${yB + 42}" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,3"/>
+        <text x="${x0c}" y="${yB - 48}" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">Corte em x₀</text>
+        <text x="${x0c + 8}" y="${yB - 6}" font-size="10.5" font-weight="700" fill="#0f766e">M⁺ₘₐₓ</text>
+        <text x="${x0c + 8}" y="${yB + 8}" font-size="10" fill="#0f766e">(horário +)</text>
+        <!-- Cotas -->
+        ${cotaHSVG(xMid, x0c, yB + 26, fmt(d.dxo / 2) + " m", p)}
+        ${cotaHSVG(xA, x0c, yB + 70, "x₀ = " + fmt(d.dxo) + " m", p)}
+      </svg>`;
+    }
+
+    // ==================== ATUALIZAÇÃO COMPLETA ====================
+    function calcularEAtualizar() {
+      const inDia = document.getElementById("input-dia");
+      const inMes = document.getElementById("input-mes");
+      const alerta = document.getElementById("alerta-data");
+      const conteudo = document.getElementById("conteudo-gabarito");
+
+      const D = parseInt(inDia.value, 10);
+      const M = parseInt(inMes.value, 10);
+
+      alerta.className = "alerta-data";
+      alerta.textContent = "";
+
+      if (isNaN(D) || isNaN(M) || D < 1 || D > 31 || M < 1 || M > 12) {
+        alerta.className = "alerta-data erro";
+        alerta.textContent = "Informe um dia entre 1 e 31 e um mês entre 1 e 12 para visualizar o gabarito.";
+        document.getElementById("val-F1").textContent = "—";
+        document.getElementById("val-F2").textContent = "—";
+        document.getElementById("val-F3").textContent = "—";
+        conteudo.style.opacity = "0.35";
+        return;
+      }
+
+      // Aviso se a data não existir no calendário (ex.: 31/02)
+      const diasPorMes = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      if (D > diasPorMes[M - 1]) {
+        alerta.className = "alerta-data aviso";
+        alerta.textContent = `Atenção: o mês ${M} possui no máximo ${diasPorMes[M - 1]} dias. Os cálculos abaixo ainda foram gerados com D = ${D} e M = ${M}.`;
+      }
+
+      conteudo.style.opacity = "1";
+
+      // Cargas
+      const Fa = 2 * D;
+      const Fb = 2 * M;
+      const Fc = 4 * M;
+
+      // Questão 1
+      const uVB = (2 * Fc + 4 * Fb) / 6;
+      const uVA = Fc + Fb - uVB;
+      const uVcd = uVA - Fc;
+      const uMC = 2 * uVA;
+      const uMD = 2 * uVB;
+
+      // Questão 2
+      const dR = 6 * Fb;
+      const dVA = 3 * Fb - Fc / 3;
+      const dVB = dR + Fc - dVA;
+      const dVBe = dVA - dR;
+      const dMB = -2 * Fc;
+      const dMC = 4 * dVA - 8 * Fb;
+      const dxo = dVA / Fb;
+      const dMmax = (dVA * dVA) / (2 * Fb);
+      const dxz = (2 * dVA) / Fb;
+
+      const dados = {
+        D, M, Fa, Fb, Fc,
+        uVB, uVA, uVcd, uMC, uMD,
+        dR, dVA, dVB, dVBe, dMB, dMC, dxo, dMmax, dxz
+      };
+
+      // Atualiza cartões de cargas
+      document.getElementById("val-F1").textContent = `${fmt(Fa)} kN`;
+      document.getElementById("val-F2").textContent = `${fmt(Fb)} kN (e kN/m)`;
+      document.getElementById("val-F3").textContent = `${fmt(Fc)} kN`;
+
+      // -------- QUESTÃO 1 --------
+      document.getElementById("svg-q1-viga").innerHTML = renderVigaQ1(dados);
+      document.getElementById("svg-q1-diags").innerHTML = renderDiagsQ1(dados);
+
+      document.getElementById("q1-a").innerHTML = `
+        <div class="bloco-eq">
+          <strong>Somatório de forças em <span class="math">x</span> = 0</strong> (adota-se para a direita positivo &rarr; +):<br/>
+          <span class="math">F</span><sub>1</sub> &minus; <span class="math">A<sub>x</sub></span> = 0 &rArr;
+          <span class="math">A<sub>x</sub></span> = <span class="math">F</span><sub>1</sub> =
+          <span class="destaque-res">${fmt(Fa)} kN (&larr;)</span>
+        </div>
+        <div class="bloco-eq">
+          <strong>Somatório de forças em <span class="math">y</span> = 0</strong> (adota-se para cima positivo &uarr; +):<br/>
+          <span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> &minus; <span class="math">F</span><sub>3</sub> &minus; <span class="math">F</span><sub>2</sub> = 0<br/>
+          <span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> = <span class="math">F</span><sub>3</sub> + <span class="math">F</span><sub>2</sub> = ${fmt(Fc)} + ${fmt(Fb)} = <strong>${fmt(Fc + Fb)} kN</strong>
+        </div>
+        <div class="bloco-eq">
+          <strong>Somatório de momentos em <span class="math">A</span> = 0</strong> (adota-se anti-horário positivo &#8634; +):<br/>
+          6&thinsp;<span class="math">B<sub>y</sub></span> &minus; 2<span class="math">F</span><sub>3</sub> &minus; 4<span class="math">F</span><sub>2</sub> = 0 &rArr;
+          <span class="math">B<sub>y</sub></span> = ${frac("2&middot;" + fmt(Fc) + " + 4&middot;" + fmt(Fb), "6")} = ${frac(fmt(2 * Fc + 4 * Fb), "6")} =
+          <span class="destaque-res">${fmt(uVB)} kN (&uarr;)</span>
+        </div>
+        <div class="bloco-eq">
+          <strong>Substituindo <span class="math">B<sub>y</sub></span> em &sum;<span class="math">F<sub>y</sub></span> = 0:</strong><br/>
+          <span class="math">A<sub>y</sub></span> + ${fmt(uVB)} = ${fmt(Fc + Fb)} &rArr;
+          <span class="math">A<sub>y</sub></span> = ${fmt(Fc + Fb)} &minus; ${fmt(uVB)} =
+          <span class="destaque-res">${fmt(uVA)} kN (&uarr;)</span>
+        </div>
+      `;
+
+      document.getElementById("q1-b").innerHTML = `
+        <p style="margin:0 0 8px; font-size:0.92rem;">
+          Nas extremidades articuladas não há momento aplicado: <span class="destaque-res">M<sub>A</sub> = 0</span> e <span class="destaque-res">M<sub>B</sub> = 0</span>.
+          Para os pontos internos <span class="math">C</span> e <span class="math">D</span>, fazemos o <strong>corte da seção</strong>:
+        </p>
+        <div class="cortes-grid">
+          <div class="corte-card">
+            <div class="corte-titulo">
+              <span>Momento em C (<span class="math">M<sub>C</sub></span>)</span>
+              <span class="corte-lado">Pelo lado esquerdo (horário +)</span>
+            </div>
+            ${renderCorteQ1C(dados)}
+            <div class="corte-conta">
+              <span class="math">A<sub>y</sub></span> gira no sentido <strong>horário (+)</strong> em relação a <span class="math">C</span>:<br/>
+              <span class="math">M<sub>C</sub></span> = +<span class="math">A<sub>y</sub></span> &middot; 2 = ${fmt(uVA)} &middot; 2 =
+              <span class="destaque-res">+${fmt(uMC)} kN&middot;m</span>
+            </div>
+          </div>
+          <div class="corte-card">
+            <div class="corte-titulo">
+              <span>Momento em D (<span class="math">M<sub>D</sub></span>)</span>
+              <span class="corte-lado">Pelo lado direito (anti-horário +)</span>
+            </div>
+            ${renderCorteQ1D(dados)}
+            <div class="corte-conta">
+              <span class="math">B<sub>y</sub></span> gira no sentido <strong>anti-horário (+)</strong> em relação a <span class="math">D</span>:<br/>
+              <span class="math">M<sub>D</sub></span> = +<span class="math">B<sub>y</sub></span> &middot; 2 = ${fmt(uVB)} &middot; 2 =
+              <span class="destaque-res">+${fmt(uMD)} kN&middot;m</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("q1-c").innerHTML = `
+        <span class="math">N</span> = +<span class="math">F</span><sub>1</sub> =
+        <span class="destaque-res">+${fmt(Fa)} kN (tração)</span> constante em todo o vão <span class="math">AB</span>.
+      `;
+
+      document.getElementById("q1-d").innerHTML = `
+        <li>Trecho <span class="math">AC</span>: <span class="math">V</span> = <span class="math">A<sub>y</sub></span> = <span class="destaque-res">+${fmt(uVA)} kN</span></li>
+        <li>Trecho <span class="math">CD</span>: <span class="math">V</span> = <span class="math">A<sub>y</sub></span> &minus; <span class="math">F</span><sub>3</sub> = ${fmt(uVA)} &minus; ${fmt(Fc)} = <span class="destaque-res">${fmt(uVcd)} kN</span></li>
+        <li>Trecho <span class="math">DB</span>: <span class="math">V</span> = &minus;<span class="math">B<sub>y</sub></span> = <span class="destaque-res">${fmt(-uVB)} kN</span></li>
+      `;
+
+      document.getElementById("q1-e").innerHTML = `
+        Diagrama formado por segmentos de reta ligando <strong>0</strong> &rarr; <strong>${fmt(uMC)}</strong> &rarr; <strong>${fmt(uMD)}</strong> &rarr; <strong>0</strong> kN&middot;m.
+        O momento fletor máximo ocorre no ponto <span class="math">C</span> (onde o cortante troca de sinal), valendo <span class="destaque-res">M<sub>máx</sub> = ${fmt(uMC)} kN&middot;m</span>.
+      `;
+
+      // -------- QUESTÃO 2 --------
+      document.getElementById("svg-q2-viga").innerHTML = renderVigaQ2(dados);
+      document.getElementById("svg-q2-diags").innerHTML = renderDiagsQ2(dados);
+
+      const rAC = 4 * Fb;
+      const r0 = Fb * dxo;
+
+      document.getElementById("q2-a").innerHTML = `
+        <div class="bloco-eq">
+          <strong>Resultante da carga distribuída no vão <span class="math">AB</span> (6 m):</strong><br/>
+          <span class="math">R</span> = 6<span class="math">q</span> = 6 &middot; ${fmt(Fb)} = <strong>${fmt(dR)} kN</strong>, aplicada no meio do vão (a 3 m de <span class="math">A</span> e a 3 m de <span class="math">B</span>).
+        </div>
+        <div class="bloco-eq">
+          <strong>Somatório de forças em <span class="math">x</span> = 0</strong> (adota-se para a direita positivo &rarr; +):<br/>
+          <span class="math">F</span><sub>1</sub> &minus; <span class="math">B<sub>x</sub></span> = 0 &rArr;
+          <span class="math">B<sub>x</sub></span> = <span class="math">F</span><sub>1</sub> =
+          <span class="destaque-res">${fmt(Fa)} kN (&larr;)</span>
+          <em>(o apoio móvel em A não possui reação horizontal)</em>.
+        </div>
+        <div class="bloco-eq">
+          <strong>Somatório de forças em <span class="math">y</span> = 0</strong> (adota-se para cima positivo &uarr; +):<br/>
+          <span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> &minus; <span class="math">R</span> &minus; <span class="math">F</span><sub>3</sub> = 0<br/>
+          <span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> = <span class="math">R</span> + <span class="math">F</span><sub>3</sub> = ${fmt(dR)} + ${fmt(Fc)} = <strong>${fmt(dR + Fc)} kN</strong>
+        </div>
+        <div class="bloco-eq">
+          <strong>Somatório de momentos em <span class="math">B</span> = 0</strong> (adota-se anti-horário positivo &#8634; +):<br/>
+          &minus;6&thinsp;<span class="math">A<sub>y</sub></span> + 3<span class="math">R</span> &minus; 2<span class="math">F</span><sub>3</sub> = 0 &rArr;
+          <span class="math">A<sub>y</sub></span> = ${frac("3&middot;" + fmt(dR) + " &minus; 2&middot;" + fmt(Fc), "6")} = ${frac(fmt(3 * dR - 2 * Fc), "6")} =
+          <span class="destaque-res">${fmt(dVA)} kN (&uarr;)</span>
+        </div>
+        <div class="bloco-eq">
+          <strong>Substituindo <span class="math">A<sub>y</sub></span> em &sum;<span class="math">F<sub>y</sub></span> = 0:</strong><br/>
+          ${fmt(dVA)} + <span class="math">B<sub>y</sub></span> = ${fmt(dR + Fc)} &rArr;
+          <span class="math">B<sub>y</sub></span> = ${fmt(dR + Fc)} &minus; ${fmt(dVA)} =
+          <span class="destaque-res">${fmt(dVB)} kN (&uarr;)</span>
+        </div>
+      `;
+
+      document.getElementById("q2-b").innerHTML = `
+        <p style="margin:0 0 8px; font-size:0.92rem;">
+          Nas extremidades <span class="math">A</span> e <span class="math">D</span> não há momento aplicado: <span class="destaque-res">M<sub>A</sub> = 0</span> e <span class="destaque-res">M<sub>D</sub> = 0</span>.
+          Abaixo, o cálculo de <span class="math">M<sub>C</sub></span>, <span class="math">M<sub>B</sub></span> e do momento máximo positivo pelo <strong>corte da seção</strong>:
+        </p>
+        <div class="cortes-grid">
+          <div class="corte-card">
+            <div class="corte-titulo">
+              <span>Momento em C (<span class="math">M<sub>C</sub></span>)</span>
+              <span class="corte-lado">Pelo lado esquerdo (horário +)</span>
+            </div>
+            ${renderCorteQ2C(dados)}
+            <div class="corte-conta">
+              Resultante no trecho <span class="math">AC</span> (4 m): <span class="math">R<sub>AC</sub></span> = ${fmt(Fb)} &middot; 4 = <strong>${fmt(rAC)} kN</strong> (a 2 m do corte).<br/>
+              <span class="math">M<sub>C</sub></span> = +<span class="math">A<sub>y</sub></span> &middot; 4 &minus; <span class="math">R<sub>AC</sub></span> &middot; 2 = ${fmt(dVA)} &middot; 4 &minus; ${fmt(rAC)} &middot; 2 =
+              <span class="destaque-res">+${fmt(dMC)} kN&middot;m</span>
+            </div>
+          </div>
+          <div class="corte-card">
+            <div class="corte-titulo">
+              <span>Momento em B (<span class="math">M<sub>B</sub></span>)</span>
+              <span class="corte-lado">Pelo lado direito (anti-horário +)</span>
+            </div>
+            ${renderCorteQ2B(dados)}
+            <div class="corte-conta">
+              A carga <span class="math">F</span><sub>3</sub> gira no sentido <strong>horário (&minus;)</strong> em relação a <span class="math">B</span>:<br/>
+              <span class="math">M<sub>B</sub></span> = &minus;<span class="math">F</span><sub>3</sub> &middot; 2 = &minus;${fmt(Fc)} &middot; 2 =
+              <span class="destaque-res">${fmt(dMB)} kN&middot;m</span>
+            </div>
+          </div>
+          <div class="corte-card full">
+            <div class="corte-titulo">
+              <span>Momento máximo positivo (<span class="math">M<sup>+</sup><sub>máx</sub></span>) &mdash; onde o cortante cruza o zero</span>
+              <span class="corte-lado">Pelo lado esquerdo (horário +)</span>
+            </div>
+            ${renderCorteQ2Max(dados)}
+            <div class="corte-conta">
+              O cortante zera na distância <span class="math">x</span><sub>0</sub> = ${frac("<span class='math'>A<sub>y</sub></span>", "<span class='math'>q</span>")} = ${frac(fmt(dVA), fmt(Fb))} = <strong>${fmt(dxo)} m</strong> a partir de <span class="math">A</span>.<br/>
+              Resultante da carga distribuída até o corte: <span class="math">R</span><sub>0</sub> = ${fmt(Fb)} &middot; ${fmt(dxo)} = <strong>${fmt(r0)} kN</strong> (atuando na metade do trecho, a ${fmt(dxo / 2)} m do corte).<br/>
+              <span class="math">M<sup>+</sup><sub>máx</sub></span> = +<span class="math">A<sub>y</sub></span> &middot; ${fmt(dxo)} &minus; <span class="math">R</span><sub>0</sub> &middot; ${fmt(dxo / 2)} =
+              <span class="destaque-res">+${fmt(dMmax)} kN&middot;m</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("q2-c").innerHTML = `
+        No vão <span class="math">AB</span>: <span class="math">N</span> = &minus;<span class="math">F</span><sub>1</sub> = <span class="destaque-res">${fmt(-Fa)} kN (compressão)</span>.
+        No balanço <span class="math">BD</span>: <span class="destaque-res"><span class="math">N</span> = 0</span>.
+      `;
+
+      document.getElementById("q2-d").innerHTML = `
+        <li>
+          <strong>Apoio <span class="math">A</span> até apoio <span class="math">B</span> (vão <span class="math">AB</span>):</strong>
+          inicia em <span class="destaque-res">+${fmt(dVA)} kN</span> (sobe o valor de <span class="math">A<sub>y</sub></span>) e desce em linha reta o total da carga distribuída (<span class="math">R</span> = ${fmt(dR)} kN),
+          chegando à esquerda de <span class="math">B</span> em ${fmt(dVA)} &minus; ${fmt(dR)} = <span class="destaque-res">${fmt(dVBe)} kN</span>.
+          Cruza o eixo zero em <strong><span class="math">x</span><sub>0</sub> = ${fmt(dxo)} m</strong>.
+        </li>
+        <li>
+          <strong>Apoio <span class="math">B</span> até extremidade <span class="math">D</span> (balanço <span class="math">BD</span>):</strong>
+          em <span class="math">B</span> sobe o valor da reação <span class="math">B<sub>y</sub></span> (${fmt(dVBe)} + ${fmt(dVB)} = <strong>+${fmt(Fc)} kN</strong>), permanecendo constante em <span class="destaque-res">+${fmt(Fc)} kN</span> até fechar em zero com a carga <span class="math">F</span><sub>3</sub> em <span class="math">D</span>.
+        </li>
+      `;
+
+      document.getElementById("q2-e").innerHTML = `
+        No vão <span class="math">AB</span> (onde há carga distribuída), o diagrama é uma <strong>parábola</strong>: parte de <strong>0</strong> em <span class="math">A</span>, atinge o máximo positivo de <strong>+${fmt(dMmax)} kN&middot;m</strong> em <span class="math">x</span><sub>0</sub> = ${fmt(dxo)} m, passa por <strong>+${fmt(dMC)} kN&middot;m</strong> em <span class="math">C</span>, cruza o zero em <span class="math">x</span> = ${fmt(dxz)} m e sobe até <strong>${fmt(dMB)} kN&middot;m</strong> em <span class="math">B</span>. No balanço <span class="math">BD</span> (sem carga distribuída), segue em <strong>linha reta</strong> de <strong>${fmt(dMB)} kN&middot;m</strong> até <strong>0</strong> em <span class="math">D</span>.
+      `;
+    }
+
+    // Ler ?d=...&m=... da URL, se houver
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const pd = parseInt(params.get("d"), 10);
+      const pm = parseInt(params.get("m"), 10);
+      if (!isNaN(pd) && pd >= 1 && pd <= 31) document.getElementById("input-dia").value = pd;
+      if (!isNaN(pm) && pm >= 1 && pm <= 12) document.getElementById("input-mes").value = pm;
+
+      document.getElementById("input-dia").addEventListener("input", calcularEAtualizar);
+      document.getElementById("input-mes").addEventListener("input", calcularEAtualizar);
+
+      document.getElementById("btn-link").addEventListener("click", function () {
+        const d = document.getElementById("input-dia").value;
+        const m = document.getElementById("input-mes").value;
+        const url = `${window.location.origin}${window.location.pathname}?d=${encodeURIComponent(d)}&m=${encodeURIComponent(m)}`;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(() => {
+            this.textContent = "Link copiado!";
+            setTimeout(() => (this.textContent = "Copiar link desta data"), 2000);
+          });
+        } else {
+          prompt("Copie o link abaixo:", url);
+        }
+      });
+
+      calcularEAtualizar();
+    })();
+  </script>
+</body>
+</html>
+

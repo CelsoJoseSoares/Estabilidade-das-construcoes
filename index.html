@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gabaritos Interativos — Estabilidade das Construções (IFRO)</title>
+  <title>Estabilidade das Construções — IFRO Campus Porto Velho Calama</title>
   <style>
     :root {
       --if-verde: #237337;
@@ -12,125 +12,311 @@
       --if-verde-borda: #b7d8bf;
       --texto: #1f2937;
       --texto-sec: #4b5563;
+      --texto-suave: #6b7280;
       --fundo: #f3f5f7;
       --cartao: #ffffff;
+      --borda: #e5e7eb;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0;
       font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
       background: var(--fundo);
       color: var(--texto);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .container {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 28px 16px 48px;
+      padding: 22px 16px 52px;
     }
 
+    /* Cabeçalho */
     header.cabecalho {
       background: var(--cartao);
       border-top: 6px solid var(--if-verde);
       border-radius: 10px;
-      padding: 24px 24px 20px;
+      padding: 22px 24px 18px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
-    .instituicao { font-size: 1.05rem; font-weight: 700; }
-    .subinfo { font-size: 0.92rem; color: var(--texto-sec); margin-top: 3px; }
-    .titulo { font-size: 1.45rem; font-weight: 700; color: var(--if-verde); margin: 12px 0 6px; }
-    .descricao { font-size: 0.92rem; color: var(--texto-sec); margin: 0; }
+    .instituicao { font-size: 1rem; font-weight: 700; }
+    .subinfo { font-size: 0.88rem; color: var(--texto-sec); margin-top: 2px; }
+    .titulo { font-size: 1.5rem; font-weight: 700; color: var(--if-verde); margin: 10px 0 4px; }
+    .descricao { font-size: 0.9rem; color: var(--texto-sec); margin: 0; }
 
-    .secao-titulo {
-      font-size: 0.86rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    /* Abas de navegação */
+    nav.abas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .aba-btn {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--texto-sec);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .aba-btn:hover {
+      background: var(--if-verde-claro);
       color: var(--if-verde-escuro);
-      margin: 22px 0 10px 4px;
-      border-bottom: 1px solid var(--if-verde-borda);
-      padding-bottom: 4px;
     }
 
-    .lista-gabaritos {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+    .aba-btn.ativa {
+      background: var(--if-verde);
+      color: #fff;
     }
 
-    .gabarito-link {
+    .aba-cont {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    .aba-btn.ativa .aba-cont {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Painel de conteúdo */
+    .painel {
+      display: none;
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .painel.ativo {
+      display: block;
+    }
+
+    .painel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--if-verde-claro);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .painel-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--if-verde);
+    }
+
+    .painel-header span {
+      font-size: 0.83rem;
+      color: var(--texto-suave);
+    }
+
+    /* Bloco de ano (para gabaritos e demais listas) */
+    .bloco-ano {
+      margin-bottom: 18px;
+    }
+
+    .bloco-ano:last-child {
+      margin-bottom: 0;
+    }
+
+    .ano-titulo {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      background: var(--if-verde-claro);
+      border: 1px solid var(--if-verde-borda);
+      border-radius: 6px;
+      padding: 4px 12px;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: var(--cartao);
-      border: 1px solid #e5e7eb;
-      border-left: 5px solid var(--if-verde);
-      border-radius: 10px;
-      padding: 14px 18px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
     }
 
-    .gabarito-link.full {
-      grid-column: 1 / -1;
-    }
-
-    .gabarito-link:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(35, 115, 55, 0.12);
-      border-color: var(--if-verde);
-    }
-
-    .gabarito-info h2 {
-      margin: 0 0 4px;
-      font-size: 1.02rem;
-      color: var(--if-verde-escuro);
-    }
-
-    .gabarito-info p {
+    /* Lista compacta (gabaritos, PDFs, provas, listas) */
+    .lista-compacta {
+      list-style: none;
       margin: 0;
-      font-size: 0.85rem;
-      color: var(--texto-sec);
+      padding: 0;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      overflow: hidden;
     }
 
-    .tag-ano {
-      display: inline-block;
-      background: var(--if-verde-claro);
-      color: var(--if-verde-escuro);
-      border: 1px solid var(--if-verde-borda);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 999px;
-      margin-bottom: 5px;
+    .lista-compacta li {
+      border-bottom: 1px solid #f1f5f9;
     }
 
-    .seta {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--if-verde);
+    .lista-compacta li:last-child {
+      border-bottom: none;
+    }
+
+    /* Separação leve entre bimestres */
+    .lista-compacta li.sep-bimestre {
+      border-top: 2px solid #e2e8f0;
+    }
+
+    .item-linha {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      text-decoration: none;
+      color: var(--texto);
+      transition: background 0.12s;
+    }
+
+    .item-linha:hover {
+      background: #f8fbf9;
+    }
+
+    .item-esq {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tag-bim {
       flex-shrink: 0;
+      width: 92px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--if-verde-escuro);
+      background: var(--if-verde-claro);
+      border: 1px solid var(--if-verde-borda);
+      border-radius: 999px;
+      padding: 2px 6px;
+    }
+
+    .item-titulo {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--texto);
+    }
+
+    .item-sub {
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .item-acao {
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--if-verde);
+    }
+
+    /* Grade de Vídeos */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .video-card {
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fcfdfd;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #111827;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-info {
+      padding: 10px 12px;
+    }
+
+    .video-info h3 {
+      margin: 4px 0 2px;
+      font-size: 0.94rem;
+      color: var(--texto);
+    }
+
+    .video-info p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+    }
+
+    /* Estado vazio */
+    .vazio {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--texto-suave);
+      background: #f9fafb;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .vazio code {
+      background: #e5e7eb;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+      color: var(--texto);
     }
 
     footer.rodape {
       text-align: center;
       font-size: 0.82rem;
       color: var(--texto-sec);
-      margin-top: 32px;
+      margin-top: 28px;
     }
 
-    @media (max-width: 700px) {
-      .lista-gabaritos { grid-template-columns: 1fr; }
+    @media (max-width: 680px) {
+      .videos-grid { grid-template-columns: 1fr; }
+      .item-linha { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .item-sub { display: block; margin-left: 0; }
+      .item-acao { align-self: flex-end; }
     }
   </style>
 </head>
@@ -138,112 +324,266 @@
   <div class="container">
     <header class="cabecalho">
       <div class="instituicao">Instituto Federal de Rondônia &mdash; <em>Campus</em> Porto Velho Calama</div>
-      <div class="subinfo">Curso Técnico Integrado em Edificações &ndash; 2° ano &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
-      <h1 class="titulo">Estabilidade das Construções &mdash; Gabaritos Interativos (2026)</h1>
-      <p class="descricao">Selecione sua avaliação abaixo e informe sua data de nascimento (Dia e Mês) para consultar a resolução personalizada passo a passo.</p>
+      <div class="subinfo">Curso Técnico Integrado em Edificações &ndash; 2° Ano &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
+      <h1 class="titulo">Estabilidade das Construções</h1>
+      <p class="descricao">Portal de materiais de estudo, aulas, apostila, listas de exercícios, provas e gabaritos personalizados.</p>
     </header>
 
-    <!-- 1º SEMESTRE -->
-    <div class="secao-titulo">1° Semestre &mdash; 2026</div>
-    <section class="lista-gabaritos">
-      <a class="gabarito-link" href="gabarito-b1-modelo1-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">1° Bimestre &bull; Modelo 1</span>
-          <h2>Avaliação do 1° Bimestre (1)</h2>
-          <p>NBR 6118 (pilares), resultante de 3 forças em B e içamento de viga.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <nav class="abas" role="tablist">
+      <button class="aba-btn" data-aba="aulas">Aulas (PDF) <span class="aba-cont" id="cnt-aulas">0</span></button>
+      <button class="aba-btn" data-aba="videos">Vídeos <span class="aba-cont" id="cnt-videos">0</span></button>
+      <button class="aba-btn" data-aba="apostila">Apostila <span class="aba-cont" id="cnt-apostila">0</span></button>
+      <button class="aba-btn" data-aba="listas">Listas <span class="aba-cont" id="cnt-listas">0</span></button>
+      <button class="aba-btn" data-aba="trabalhos">Trabalhos <span class="aba-cont" id="cnt-trabalhos">0</span></button>
+      <button class="aba-btn" data-aba="provas">Provas <span class="aba-cont" id="cnt-provas">0</span></button>
+      <button class="aba-btn ativa" data-aba="gabaritos">Gabaritos <span class="aba-cont" id="cnt-gabaritos">0</span></button>
+    </nav>
 
-      <a class="gabarito-link" href="gabarito-b1-modelo2-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">1° Bimestre &bull; Modelo 2</span>
-          <h2>Avaliação do 1° Bimestre (2)</h2>
-          <p>NBR 6122/6118, resultante vetorial em poste, ponto B e içamento.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
-
-      <a class="gabarito-link" href="gabarito-b2-matutino-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">2° Bimestre &bull; Matutino</span>
-          <h2>Avaliação do 2° Bimestre (Mat.)</h2>
-          <p>Equilíbrio no plano, haste AC + cabo BC e cabos com cargas P e Q.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
-
-      <a class="gabarito-link" href="gabarito-b2-vespertino-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">2° Bimestre &bull; Vespertino</span>
-          <h2>Avaliação do 2° Bimestre (Vesp.)</h2>
-          <p>Equilíbrio no plano, cabos simétricos (30°) e cabos entre postes.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
-
-      <a class="gabarito-link full" href="gabarito-recuperacao-1sem-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">Recuperação &bull; 1° Semestre</span>
-          <h2>Avaliação de Recuperação do 1° Semestre</h2>
-          <p>Equilíbrio de 4 cabos em anel, conexão de aeronave e sustentação de tubulação pesada.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <!-- 1. AULAS EM PDF -->
+    <section class="painel" id="painel-aulas">
+      <div class="painel-header">
+        <h2>Aulas em PDF</h2>
+        <span>Slides e notas de aula da disciplina</span>
+      </div>
+      <div id="conteudo-aulas"></div>
     </section>
 
-    <!-- 2º SEMESTRE -->
-    <div class="secao-titulo">2° Semestre &mdash; 2026</div>
-    <section class="lista-gabaritos">
-      <a class="gabarito-link" href="gabarito-b3-matutino-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">3° Bimestre &bull; Matutino</span>
-          <h2>Avaliação do 3° Bimestre (Mat.)</h2>
-          <p>Gangorra, estaticidade, tabela de apoios, reações e carga trapezoidal.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <!-- 2. AULAS EM VÍDEO -->
+    <section class="painel" id="painel-videos">
+      <div class="painel-header">
+        <h2>Aulas em Vídeo</h2>
+        <span>Videoaulas hospedadas no YouTube</span>
+      </div>
+      <div id="conteudo-videos"></div>
+    </section>
 
-      <a class="gabarito-link" href="gabarito-b3-vespertino-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">3° Bimestre &bull; Vespertino</span>
-          <h2>Avaliação do 3° Bimestre (Vesp.)</h2>
-          <p>Gangorra, estaticidade, apoios, viga com momento e carga trapezoidal.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <!-- 3. APOSTILA -->
+    <section class="painel" id="painel-apostila">
+      <div class="painel-header">
+        <h2>Apostila para Leitura</h2>
+        <span>Material teórico de apoio</span>
+      </div>
+      <div id="conteudo-apostila"></div>
+    </section>
 
-      <a class="gabarito-link" href="gabarito-b4-modeloA-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">4° Bimestre &bull; Modelo A</span>
-          <h2>Avaliação do 4° Bimestre (A)</h2>
-          <p>Reações, cortes de seção, diagramas N, V, M e armaduras em concreto.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <!-- 4. LISTAS DE EXERCÍCIOS -->
+    <section class="painel" id="painel-listas">
+      <div class="painel-header">
+        <h2>Listas de Exercícios</h2>
+        <span>Atividades para fixação</span>
+      </div>
+      <div id="conteudo-listas"></div>
+    </section>
 
-      <a class="gabarito-link" href="gabarito-b4-modeloB-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">4° Bimestre &bull; Modelo B</span>
-          <h2>Avaliação do 4° Bimestre (B)</h2>
-          <p>Reações, cortes de seção, diagramas N, V, M e esforços de dimensionamento.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <!-- 5. TRABALHOS -->
+    <section class="painel" id="painel-trabalhos">
+      <div class="painel-header">
+        <h2>Trabalhos</h2>
+        <span>Trabalhos bimestrais em PDF</span>
+      </div>
+      <div id="conteudo-trabalhos"></div>
+    </section>
 
-      <a class="gabarito-link full" href="gabarito-recuperacao-2sem-2026.html">
-        <div class="gabarito-info">
-          <span class="tag-ano">Recuperação &bull; 2° Semestre</span>
-          <h2>Avaliação de Recuperação do 2° Semestre</h2>
-          <p>Viga biapoiada, viga com balanço e carga distribuída, cortes de seção e diagramas N, V e M.</p>
-        </div>
-        <span class="seta">&rarr;</span>
-      </a>
+    <!-- 6. PROVAS -->
+    <section class="painel" id="painel-provas">
+      <div class="painel-header">
+        <h2>Provas</h2>
+        <span>Avaliações aplicadas em PDF</span>
+      </div>
+      <div id="conteudo-provas"></div>
+    </section>
+
+    <!-- 6. GABARITOS -->
+    <section class="painel ativo" id="painel-gabaritos">
+      <div class="painel-header">
+        <h2>Gabaritos Interativos</h2>
+        <span>Selecione a avaliação e informe sua data de nascimento (D e M)</span>
+      </div>
+      <div id="conteudo-gabaritos"></div>
     </section>
 
     <footer class="rodape">
       IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções &bull; Prof. Celso José Roberto Soares Júnior
     </footer>
   </div>
+
+  <script>
+    // =========================================================================
+    //  CONFIGURAÇÃO DOS MATERIAIS — EDITE APENAS ESTE BLOCO PARA ATUALIZAR O SITE
+    // =========================================================================
+
+    // 1) AULAS EM PDF (já conectadas à pasta "Aulas PDF/" do seu GitHub)
+    const AULAS_PDF = [
+      { ano: 2026, bimestre: "Aula 01", titulo: "Aula 01 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 01 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 02", titulo: "Aula 02 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 02 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 03", titulo: "Aula 03 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 03 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 04", titulo: "Aula 04 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 04 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 05", titulo: "Aula 05 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 05 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 06", titulo: "Aula 06 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 06 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 07", titulo: "Aula 07 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 07 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 08", titulo: "Aula 08 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 08 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 09", titulo: "Aula 09 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 09 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 10", titulo: "Aula 10 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 10 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 11", titulo: "Aula 11 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 11 - Estabilidade das Construções.pdf" },
+      { ano: 2026, bimestre: "Aula 12", titulo: "Aula 12 — Estabilidade das Construções", arquivo: "Aulas PDF/Aula 12 - Estabilidade das Construções.pdf" },
+    ];
+
+    // 2) AULAS EM VÍDEO (cole links do YouTube; pode ser vídeo "Não listado")
+    const AULAS_VIDEO = [
+      // Exemplo:
+      // { bimestre: "3° Bim.", titulo: "Reações de Apoio em Vigas", descricao: "Cálculo passo a passo com carga distribuída", url: "https://www.youtube.com/watch?v=SEU_CODIGO" },
+    ];
+
+    // 3) APOSTILA PARA LEITURA (coloque os PDFs na pasta "apostila/")
+    const APOSTILAS = [
+      // Exemplo:
+      // { ano: 2026, bimestre: "Geral", titulo: "Apostila Completa de Estabilidade das Construções", arquivo: "apostila/apostila-estabilidade.pdf" },
+    ];
+
+    // 4) LISTAS DE EXERCÍCIOS (coloque os PDFs na pasta "listas/")
+    const LISTAS = [
+      // Exemplo:
+      // { ano: 2026, bimestre: "1° Bim.", titulo: "Lista 01 — Vetores e Força Resultante", arquivo: "listas/lista-01.pdf" },
+    ];
+
+    // 5) TRABALHOS (coloque os PDFs na pasta "trabalhos/")
+    const TRABALHOS = [
+      // Quando salvar o do 1° Bimestre em PDF, basta remover "//" da linha abaixo:
+      // { ano: 2026, bimestre: "1° Bim.", titulo: "Trabalho do 1° Bimestre", arquivo: "trabalhos/2026-TRAB-1B-EC.pdf" },
+      { ano: 2026, bimestre: "2° Bim.", titulo: "Trabalho do 2° Bimestre", arquivo: "trabalhos/2026-TRAB-2B-EC.pdf" },
+      { ano: 2026, bimestre: "3° Bim.", titulo: "Trabalho do 3° Bimestre", arquivo: "trabalhos/2026-TRAB-3B-EC.pdf" },
+      { ano: 2026, bimestre: "4° Bim.", titulo: "Trabalho do 4° Bimestre", arquivo: "trabalhos/2026-TRAB-4B-EC.pdf" },
+    ];
+
+    // 6) PROVAS EM PDF (coloque os PDFs na pasta "provas/")
+    const PROVAS = [
+      // Exemplo:
+      // { ano: 2026, bimestre: "4° Bim.", titulo: "Avaliação do 4° Bimestre (Modelo A)", arquivo: "provas/prova-b4-a-2026.pdf" },
+    ];
+
+    // 6) GABARITOS INTERATIVOS (organizados por ano e com separação leve entre bimestres)
+    const GABARITOS = [
+      { ano: 2026, bimestre: "1° Bim.",     titulo: "Avaliação do 1° Bimestre — Modelo 1",       arquivo: "gabaritos/gabarito-b1-modelo1-2026.html" },
+      { ano: 2026, bimestre: "1° Bim.",     titulo: "Avaliação do 1° Bimestre — Modelo 2",       arquivo: "gabaritos/gabarito-b1-modelo2-2026.html" },
+      { ano: 2026, bimestre: "2° Bim.",     titulo: "Avaliação do 2° Bimestre — Matutino",       arquivo: "gabaritos/gabarito-b2-matutino-2026.html" },
+      { ano: 2026, bimestre: "2° Bim.",     titulo: "Avaliação do 2° Bimestre — Vespertino",     arquivo: "gabaritos/gabarito-b2-vespertino-2026.html" },
+      { ano: 2026, bimestre: "Rec. 1° Sem.",titulo: "Recuperação do 1° Semestre",                arquivo: "gabaritos/gabarito-recuperacao-1sem-2026.html" },
+      { ano: 2026, bimestre: "3° Bim.",     titulo: "Avaliação do 3° Bimestre — Matutino",       arquivo: "gabaritos/gabarito-b3-matutino-2026.html" },
+      { ano: 2026, bimestre: "3° Bim.",     titulo: "Avaliação do 3° Bimestre — Vespertino",     arquivo: "gabaritos/gabarito-b3-vespertino-2026.html" },
+      { ano: 2026, bimestre: "4° Bim.",     titulo: "Avaliação do 4° Bimestre — Modelo A",       arquivo: "gabaritos/gabarito-b4-modeloA-2026.html" },
+      { ano: 2026, bimestre: "4° Bim.",     titulo: "Avaliação do 4° Bimestre — Modelo B",       arquivo: "gabaritos/gabarito-b4-modeloB-2026.html" },
+      { ano: 2026, bimestre: "Rec. 2° Sem.",titulo: "Recuperação do 2° Semestre",                arquivo: "gabaritos/gabarito-recuperacao-2sem-2026.html" },
+    ];
+
+    // =========================================================================
+    //  RENDERIZAÇÃO AUTOMÁTICA (não precisa editar abaixo)
+    // =========================================================================
+
+    function renderListaPorAno(itens, destinoId, pastaDica, acaoTxt, novaAba) {
+      const el = document.getElementById(destinoId);
+      if (!itens.length) {
+        el.innerHTML = `<div class="vazio">Nenhum material publicado ainda.<br/>Para adicionar, suba os arquivos na pasta <code>${pastaDica}/</code> e adicione a linha correspondente no <code>index.html</code>.</div>`;
+        return;
+      }
+
+      // Agrupa por ano (mais recente primeiro)
+      const porAno = {};
+      itens.forEach(item => {
+        const ano = item.ano || "Geral";
+        if (!porAno[ano]) porAno[ano] = [];
+        porAno[ano].push(item);
+      });
+
+      const anos = Object.keys(porAno).sort((a, b) => String(b).localeCompare(String(a)));
+      el.innerHTML = anos.map(ano => {
+        const lista = porAno[ano];
+        let bimAnterior = null;
+        const linhas = lista.map((item, idx) => {
+          const mudouBim = idx > 0 && item.bimestre !== bimAnterior;
+          bimAnterior = item.bimestre;
+          const targetAttr = novaAba ? ` target="_blank" rel="noopener"` : "";
+          return `
+            <li class="${mudouBim ? "sep-bimestre" : ""}">
+              <a class="item-linha" href="${encodeURI(item.arquivo)}"${targetAttr}>
+                <div class="item-esq">
+                  <span class="tag-bim">${item.bimestre}</span>
+                  <span class="item-titulo">${item.titulo}${item.obs ? `<span class="item-sub">&bull; ${item.obs}</span>` : ""}</span>
+                </div>
+                <span class="item-acao">${acaoTxt} &rarr;</span>
+              </a>
+            </li>`;
+        }).join("");
+
+        return `
+          <div class="bloco-ano">
+            <div class="ano-titulo"><span>${ano}</span><span style="font-size:0.78rem;font-weight:600;">${lista.length} ${lista.length === 1 ? "item" : "itens"}</span></div>
+            <ul class="lista-compacta">${linhas}</ul>
+          </div>`;
+      }).join("");
+    }
+
+    function extrairIdYoutube(url) {
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
+    function renderVideos(itens) {
+      const el = document.getElementById("conteudo-videos");
+      if (!itens.length) {
+        el.innerHTML = `<div class="vazio">Nenhuma videoaula publicada ainda.<br/>Suba o vídeo no YouTube (pode deixar como <strong>Não listado</strong>) e adicione o link em <code>AULAS_VIDEO</code> no <code>index.html</code>.</div>`;
+        return;
+      }
+      el.innerHTML = `<div class="videos-grid">` + itens.map(v => {
+        const ytId = extrairIdYoutube(v.url);
+        const media = ytId
+          ? `<div class="video-frame"><iframe src="https://www.youtube.com/embed/${ytId}" title="${v.titulo}" allowfullscreen loading="lazy"></iframe></div>`
+          : `<div style="padding:18px;text-align:center;"><a href="${v.url}" target="_blank" rel="noopener" style="color:var(--if-verde);font-weight:700;">Assistir vídeo &rarr;</a></div>`;
+        return `
+          <div class="video-card">
+            ${media}
+            <div class="video-info">
+              <span class="tag-bim">${v.bimestre || "Vídeo"}</span>
+              <h3>${v.titulo}</h3>
+              ${v.descricao ? `<p>${v.descricao}</p>` : ""}
+            </div>
+          </div>`;
+      }).join("") + `</div>`;
+    }
+
+    function ativarAba(nome) {
+      document.querySelectorAll(".aba-btn").forEach(b => b.classList.toggle("ativa", b.dataset.aba === nome));
+      document.querySelectorAll(".painel").forEach(p => p.classList.toggle("ativo", p.id === "painel-" + nome));
+    }
+
+    (function init() {
+      renderListaPorAno(AULAS_PDF, "conteudo-aulas", "Aulas PDF", "Abrir PDF", true);
+      renderVideos(AULAS_VIDEO);
+      renderListaPorAno(APOSTILAS, "conteudo-apostila", "apostila", "Abrir PDF", true);
+      renderListaPorAno(LISTAS, "conteudo-listas", "listas", "Abrir PDF", true);
+      renderListaPorAno(TRABALHOS, "conteudo-trabalhos", "trabalhos", "Abrir PDF", true);
+      renderListaPorAno(PROVAS, "conteudo-provas", "provas", "Abrir PDF", true);
+      renderListaPorAno(GABARITOS, "conteudo-gabaritos", "gabaritos", "Abrir", false);
+
+      document.getElementById("cnt-aulas").textContent = AULAS_PDF.length;
+      document.getElementById("cnt-videos").textContent = AULAS_VIDEO.length;
+      document.getElementById("cnt-apostila").textContent = APOSTILAS.length;
+      document.getElementById("cnt-listas").textContent = LISTAS.length;
+      document.getElementById("cnt-trabalhos").textContent = TRABALHOS.length;
+      document.getElementById("cnt-provas").textContent = PROVAS.length;
+      document.getElementById("cnt-gabaritos").textContent = GABARITOS.length;
+
+      document.querySelectorAll(".aba-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ativarAba(btn.dataset.aba);
+          history.replaceState(null, "", "#" + btn.dataset.aba);
+        });
+      });
+
+      const hash = location.hash.replace("#", "");
+      if (hash && document.getElementById("painel-" + hash)) {
+        ativarAba(hash);
+      }
+    })();
+  </script>
 </body>
 </html>
