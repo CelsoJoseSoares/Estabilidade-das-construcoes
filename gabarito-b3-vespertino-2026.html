@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabarito — 3° Bimestre (Vespertino) — Estabilidade das Construções</title>
+  <style>
+    :root { --if-verde:#237337; --if-verde-escuro:#195528; --if-verde-claro:#edf6ef; --if-verde-borda:#b7d8bf; --texto:#1f2937; --texto-sec:#4b5563; --fundo:#f3f5f7; --cartao:#ffffff; --borda:#d1d5db; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.55; }
+    .container { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
+    .nav-voltar { margin-bottom:12px; }
+    .nav-voltar a { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:600; color:var(--if-verde-escuro); text-decoration:none; background:var(--cartao); border:1px solid var(--if-verde-borda); padding:6px 12px; border-radius:8px; }
+    .nav-voltar a:hover { background:var(--if-verde-claro); }
+    header.cabecalho { background:var(--cartao); border-top:6px solid var(--if-verde); border-radius:10px; padding:22px 24px 18px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.06); margin-bottom:18px; }
+    .instituicao { font-size:1.05rem; font-weight:700; }
+    .subinfo { font-size:0.92rem; color:var(--texto-sec); margin-top:2px; }
+    .titulo-prova { font-size:1.4rem; font-weight:700; color:var(--if-verde); margin:10px 0 4px; }
+    .badge-gabarito { display:inline-block; background:var(--if-verde-claro); color:var(--if-verde-escuro); border:1px solid var(--if-verde-borda); font-size:0.8rem; font-weight:600; padding:2px 10px; border-radius:999px; }
+    .painel-entrada { background:var(--cartao); border:1px solid var(--if-verde-borda); border-radius:10px; padding:18px 20px; margin-bottom:18px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+    .painel-topo { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; }
+    .campos-data { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+    .campo-grupo { display:flex; flex-direction:column; gap:4px; }
+    .campo-grupo label { font-size:0.85rem; font-weight:600; }
+    .campo-grupo input { width:115px; padding:8px 12px; font-size:1.08rem; font-weight:700; color:var(--if-verde-escuro); border:2px solid var(--if-verde-borda); border-radius:8px; text-align:center; outline:none; }
+    .acoes { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { padding:9px 15px; font-size:0.9rem; font-weight:600; border-radius:8px; border:1px solid transparent; cursor:pointer; }
+    .btn-verde { background:var(--if-verde); color:#fff; }
+    .btn-sec { background:#f3f4f6; color:var(--texto); border-color:var(--borda); }
+    .cargas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid #e5e7eb; }
+    .carga-card { background:var(--if-verde-claro); border:1px solid var(--if-verde-borda); border-radius:8px; padding:10px 14px; text-align:center; }
+    .carga-formula { font-size:0.84rem; color:var(--texto-sec); }
+    .carga-valor { font-size:1.25rem; font-weight:700; color:var(--if-verde-escuro); margin-top:2px; }
+    .alerta-data { margin-top:10px; padding:8px 12px; border-radius:6px; font-size:0.86rem; display:none; }
+    .alerta-data.erro { display:block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    .questao-card { background:var(--cartao); border-radius:10px; padding:22px 24px; margin-bottom:22px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border:1px solid #e5e7eb; }
+    .questao-header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid var(--if-verde-claro); padding-bottom:8px; margin-bottom:12px; }
+    .questao-titulo { font-size:1.18rem; font-weight:700; color:var(--if-verde); margin:0; }
+    .questao-pontos { font-size:0.85rem; font-weight:600; color:var(--texto-sec); background:#f3f4f6; padding:2px 10px; border-radius:999px; }
+    .enunciado { font-size:0.95rem; margin:0 0 12px; }
+    .figura-box { background:#fcfdfd; border:1px solid #e5e7eb; border-radius:8px; padding:10px 8px; margin:10px 0 14px; text-align:center; overflow-x:auto; }
+    .figura-legenda { font-size:0.78rem; font-weight:600; color:var(--texto-sec); margin-bottom:4px; text-transform:uppercase; }
+    .figura-box svg { max-width:100%; height:auto; display:block; margin:0 auto; }
+    .resolucao-bloco { background:var(--if-verde-claro); border:1px solid var(--if-verde-borda); border-radius:8px; padding:14px 16px; margin-top:12px; }
+    .resolucao-titulo { font-size:0.98rem; font-weight:700; color:var(--if-verde-escuro); margin:0 0 10px; }
+    .item-solucao { background:#fff; border:1px solid #d9eadc; border-radius:7px; padding:12px 14px; margin-bottom:10px; font-size:0.93rem; }
+    .item-solucao:last-child { margin-bottom:0; }
+    .bloco-eq { background:#f9fafb; border-left:3px solid var(--if-verde); padding:6px 10px; border-radius:0 6px 6px 0; margin:5px 0 8px; font-size:0.91rem; }
+    .destaque-res { display:inline-block; background:var(--if-verde-claro); color:var(--if-verde-escuro); font-weight:700; padding:1px 6px; border-radius:4px; border:1px solid var(--if-verde-borda); }
+    .math { font-family:"Cambria Math",Georgia,serif; font-style:italic; }
+    .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 3px; font-size:0.9em; line-height:1.15; }
+    .frac .num { border-bottom:1px solid var(--texto); padding:0 4px 1px; }
+    .frac .den { padding:1px 4px 0; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .est-card { background:#fff; border:1px solid #d9eadc; border-radius:8px; padding:10px; text-align:center; }
+    table.apoios { width:100%; border-collapse:collapse; font-size:0.9rem; margin-top:6px; }
+    table.apoios th { background:var(--if-verde); color:#fff; padding:8px; }
+    table.apoios td { padding:8px; border-bottom:1px solid #e5e7eb; text-align:center; }
+    table.apoios td:first-child { text-align:left; font-weight:700; }
+    .parecer { background:#f0fdf4; border:1px solid #86efac; border-left:4px solid var(--if-verde); border-radius:6px; padding:10px 14px; margin-top:10px; font-size:0.92rem; }
+    footer.rodape { text-align:center; font-size:0.82rem; color:var(--texto-sec); margin-top:24px; }
+    @media (max-width:720px) { .cargas-grid, .grid-2 { grid-template-columns:1fr; } }
+    @media print { body{background:#fff;} .acoes,.nao-imprimir{display:none!important;} .questao-card{box-shadow:none;border:1px solid #ccc;} .quebra-pagina{page-break-before:always;} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-voltar nao-imprimir"><a href="index.html">&larr; Voltar para todos os gabaritos</a></nav>
+
+    <header class="cabecalho">
+      <div class="instituicao">Instituto Federal de Rondônia &mdash; <em>Campus</em> Porto Velho Calama</div>
+      <div class="subinfo">Curso Técnico Integrado em Edificações &ndash; 2° Ano (Vespertino) &nbsp;|&nbsp; Estabilidade das Construções &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
+      <div class="titulo-prova">Avaliação do 3° Bimestre (Vespertino) &ndash; 2026</div>
+      <span class="badge-gabarito">Gabarito Personalizado Interativo &bull; Total: 60 pontos</span>
+    </header>
+
+    <section class="painel-entrada">
+      <div class="painel-topo">
+        <div class="campos-data">
+          <div class="campo-grupo"><label for="input-dia">Dia (<span class="math">D</span>)</label><input type="number" id="input-dia" min="1" max="31" value="3" inputmode="numeric" /></div>
+          <div class="campo-grupo"><label for="input-mes">Mês (<span class="math">M</span>)</label><input type="number" id="input-mes" min="1" max="12" value="7" inputmode="numeric" /></div>
+        </div>
+        <div class="acoes">
+          <button type="button" class="btn btn-sec" id="btn-link">Copiar link desta data</button>
+          <button type="button" class="btn btn-verde" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+      <div id="alerta-data" class="alerta-data"></div>
+      <div class="cargas-grid">
+        <div class="carga-card"><div class="carga-formula">Dia (<span class="math">D</span>)</div><div class="carga-valor" id="val-D">—</div></div>
+        <div class="carga-card"><div class="carga-formula">Mês (<span class="math">M</span>)</div><div class="carga-valor" id="val-M">—</div></div>
+        <div class="carga-card"><div class="carga-formula">Soma (<span class="math">S = D + M</span>)</div><div class="carga-valor" id="val-S">—</div></div>
+      </div>
+    </section>
+
+    <div id="conteudo-gabarito">
+      <!-- Q1 -->
+      <article class="questao-card">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 1 &mdash; Equilíbrio na Gangorra</h2><span class="questao-pontos">8 pontos</span></div>
+        <p class="enunciado">Um garoto convidou sua amiga e seu coelho para brincar de gangorra (barra de 4,0 m apoiada no centro). O garoto pesa <strong>D</strong> N a 2 m do apoio; sua amiga pesa <strong>S</strong> N a 2 m do lado oposto; o coelho pesa <strong>2 &times; M</strong> N. Determine o lado e a distância do coelho para equilíbrio.</p>
+        <div class="figura-box"><div class="figura-legenda">Esquema de equilíbrio da gangorra</div><div id="svg-q1"></div></div>
+        <div class="resolucao-bloco"><div class="resolucao-titulo">Resolução &mdash; Questão 1</div><div class="item-solucao" id="q1-resp"></div></div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="questao-card">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 2 &mdash; Grau de Estaticidade</h2><span class="questao-pontos">8 pontos</span></div>
+        <p class="enunciado">Classifique as estruturas abaixo conforme o seu grau de estaticidade:</p>
+        <div class="resolucao-bloco">
+          <div class="resolucao-titulo">Respostas &mdash; Questão 2</div>
+          <div class="grid-2" id="q2-grid"></div>
+        </div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="questao-card">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 3 &mdash; Tipos de Apoios e Graus de Liberdade</h2><span class="questao-pontos">6 pontos</span></div>
+        <p class="enunciado">Complete a tabela identificando para cada tipo de apoio qual movimento está <strong>Restringido</strong> e qual está <strong>Livre</strong>:</p>
+        <div class="resolucao-bloco">
+          <div class="resolucao-titulo">Tabela Preenchida &mdash; Questão 3</div>
+          <div class="item-solucao" style="overflow-x:auto;">
+            <table class="apoios">
+              <thead><tr><th>Tipo de Apoio</th><th>Translação Horiz.</th><th>Translação Vertical</th><th>Rotação</th><th>N.º de Reações</th></tr></thead>
+              <tbody>
+                <tr><td>Engaste (3º gênero)</td><td><strong>Restringido</strong></td><td><strong>Restringido</strong></td><td><strong>Restringido</strong></td><td><span class="destaque-res">3</span></td></tr>
+                <tr><td>Apoio Rolete (1º gênero)</td><td>Livre</td><td><strong>Restringido</strong></td><td>Livre</td><td><span class="destaque-res">1</span></td></tr>
+                <tr><td>Apoio Articulado (2º gênero)</td><td><strong>Restringido</strong></td><td><strong>Restringido</strong></td><td>Livre</td><td><span class="destaque-res">2</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q4 -->
+      <article class="questao-card quebra-pagina">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 4 &mdash; Reações de Apoio (Viga com Momento Aplicado)</h2><span class="questao-pontos">18 pontos</span></div>
+        <p class="enunciado">Determine as reações de apoio da viga em equilíbrio abaixo utilizando as equações de equilíbrio estático.</p>
+        <div class="figura-box"><div class="figura-legenda">Estrutura e Diagrama de Corpo Livre (DCL) &mdash; Questão 4</div><div id="svg-q4"></div></div>
+        <div class="resolucao-bloco"><div class="resolucao-titulo">Resolução &mdash; Questão 4</div><div class="item-solucao" id="q4-resp"></div></div>
+      </article>
+
+      <!-- Q5 -->
+      <article class="questao-card quebra-pagina">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 5 &mdash; Reações com Carga Trapezoidal e Parecer Técnico</h2><span class="questao-pontos">20 pontos</span></div>
+        <p class="enunciado">Determine as reações de apoio da estrutura abaixo e elabore um parecer técnico confirmando ou discordando da afirmação de que o Pilar A é mais solicitado que o Pilar B.</p>
+        <div class="figura-box"><div class="figura-legenda">Estrutura e Diagrama de Corpo Livre (DCL) &mdash; Questão 5</div><div id="svg-q5"></div></div>
+        <div class="resolucao-bloco"><div class="resolucao-titulo">Resolução &mdash; Questão 5</div><div class="item-solucao" id="q5-resp"></div></div>
+      </article>
+    </div>
+    <footer class="rodape">IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções &bull; Prof. Celso José Roberto Soares Júnior</footer>
+  </div>
+
+  <script>
+    function fmt(v) { if (Math.abs(v) < 1e-9) return "0"; const a = Math.round(v*100)/100; return (Object.is(a,-0)||a===0) ? "0" : a.toFixed(2).replace(/\.?0+$/,"").replace(".",","); }
+    function frac(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+    function svgDefs(p) {
+      return `<defs>
+        <pattern id="${p}-h" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="#4b5563" stroke-width="1.2"/></pattern>
+        <marker id="${p}-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L10 5 L0 8.8z" fill="#1f2937"/></marker>
+        <marker id="${p}-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L10 5 L0 8.8z" fill="#195528"/></marker>
+        <marker id="${p}-ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 1.2 L10 5 L0 8.8z" fill="#b91c1c"/></marker>
+        <marker id="${p}-dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8z" fill="#6b7280"/></marker>
+      </defs>`;
+    }
+    function apoioFixo(x, y, lbl, p) { return `<g transform="translate(${x},${y})"><polygon points="0,0 -11,20 11,20" fill="#d1d5db" stroke="#1f2937" stroke-width="1.4"/><line x1="-17" y1="20" x2="17" y2="20" stroke="#1f2937" stroke-width="1.4"/><rect x="-17" y="20" width="34" height="7" fill="url(#${p}-h)"/>${lbl?`<text x="16" y="14" font-size="13" font-weight="700" font-style="italic">${lbl}</text>`:""}</g>`; }
+    function apoioMovel(x, y, lbl) { return `<g transform="translate(${x},${y})"><polygon points="0,0 -11,20 11,20" fill="#d1d5db" stroke="#1f2937" stroke-width="1.4"/><line x1="-16" y1="26" x2="16" y2="26" stroke="#1f2937" stroke-width="2"/>${lbl?`<text x="16" y="14" font-size="13" font-weight="700" font-style="italic">${lbl}</text>`:""}</g>`; }
+    function cotaH(x1, x2, y, txt, p) { const xm=(x1+x2)/2; return `<g><line x1="${x1}" y1="${y-5}" x2="${x1}" y2="${y+5}" stroke="#6b7280"/><line x1="${x2}" y1="${y-5}" x2="${x2}" y2="${y+5}" stroke="#6b7280"/><line x1="${x1+2}" y1="${y}" x2="${x2-2}" y2="${y}" stroke="#6b7280" marker-start="url(#${p}-dm)" marker-end="url(#${p}-dm)"/><text x="${xm}" y="${y+14}" text-anchor="middle" font-size="11.5" fill="#374151">${txt}</text></g>`; }
+
+    function renderQ2() {
+      const p = "q2e";
+      const cards = [
+        { t: "a) Estrutura 1", r: "Isostática", exp: "1 engaste = 3 reações = 3 equações de equilíbrio (estável).", svg: `<svg viewBox="0 0 240 70">${svgDefs(p+"1")}<rect x="35" y="10" width="10" height="50" fill="#d1d5db" stroke="#111827" stroke-width="2"/><rect x="25" y="10" width="10" height="50" fill="url(#${p}1-h)"/><rect x="45" y="30" width="165" height="10" fill="#e5e7eb" stroke="#111827" stroke-width="2"/></svg>` },
+        { t: "b) Estrutura 2", r: "Hiperestática", exp: "2 apoios fixos = 4 reações > 3 equações de equilíbrio (grau 1).", svg: `<svg viewBox="0 0 240 70">${svgDefs(p+"2")}<rect x="35" y="18" width="170" height="10" fill="#e5e7eb" stroke="#111827" stroke-width="2"/>${apoioFixo(35,28,"",p+"2")}${apoioFixo(205,28,"",p+"2")}</svg>` },
+        { t: "c) Estrutura 3", r: "Hipostática", exp: "3 apoios móveis (roletes): sem restrição horizontal (instável).", svg: `<svg viewBox="0 0 240 70"><rect x="35" y="18" width="170" height="10" fill="#e5e7eb" stroke="#111827" stroke-width="2"/>${apoioMovel(35,28,"")}${apoioMovel(120,28,"")}${apoioMovel(205,28,"")}</svg>` },
+        { t: "d) Estrutura 4", r: "Isostática", exp: "1 apoio fixo (2) + 1 móvel (1) = 3 reações = 3 equações (estável).", svg: `<svg viewBox="0 0 240 70">${svgDefs(p+"4")}<rect x="35" y="18" width="170" height="10" fill="#e5e7eb" stroke="#111827" stroke-width="2"/>${apoioFixo(35,28,"",p+"4")}${apoioMovel(205,28,"")}</svg>` }
+      ];
+      document.getElementById("q2-grid").innerHTML = cards.map(c => `<div class="est-card"><strong>${c.t}</strong>${c.svg}<div style="margin-top:4px;"><span class="destaque-res">${c.r}</span></div><div style="font-size:0.82rem;color:#4b5563;margin-top:4px;">${c.exp}</div></div>`).join("");
+    }
+
+    function calcular() {
+      const D = parseInt(document.getElementById("input-dia").value, 10);
+      const M = parseInt(document.getElementById("input-mes").value, 10);
+      const alerta = document.getElementById("alerta-data");
+      const cont = document.getElementById("conteudo-gabarito");
+      alerta.className = "alerta-data"; alerta.textContent = "";
+      if (isNaN(D) || isNaN(M) || D < 1 || D > 31 || M < 1 || M > 12) {
+        alerta.className = "alerta-data erro"; alerta.textContent = "Informe um dia entre 1 e 31 e um mês entre 1 e 12."; cont.style.opacity = "0.35"; return;
+      }
+      cont.style.opacity = "1";
+      const S = D + M;
+      document.getElementById("val-D").textContent = D;
+      document.getElementById("val-M").textContent = M;
+      document.getElementById("val-S").textContent = S;
+
+      // Q1 Gangorra
+      const xCoelho = (2 * (S - D)) / (2 * M); // sempre 1 m
+      document.getElementById("svg-q1").innerHTML = `<svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">${svgDefs("q1g")}
+        <line x1="110" y1="88" x2="490" y2="88" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+        ${apoioFixo(300, 88, "O", "q1g")}
+        <line x1="110" y1="36" x2="110" y2="82" stroke="#1f2937" stroke-width="2.4" marker-end="url(#q1g-ad)"/>
+        <text x="110" y="28" text-anchor="middle" font-size="12" font-weight="700">Garoto = ${D} N</text>
+        <line x1="205" y1="46" x2="205" y2="82" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#q1g-ar)"/>
+        <text x="205" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Coelho = ${2*M} N (x=${fmt(xCoelho)} m)</text>
+        <line x1="490" y1="30" x2="490" y2="82" stroke="#1f2937" stroke-width="2.4" marker-end="url(#q1g-ad)"/>
+        <text x="490" y="22" text-anchor="middle" font-size="12" font-weight="700">Amiga = ${S} N</text>
+        ${cotaH(110, 205, 142, "1,0 m", "q1g")}${cotaH(205, 300, 142, "1,0 m", "q1g")}${cotaH(300, 490, 142, "2,0 m", "q1g")}
+      </svg>`;
+      document.getElementById("q1-resp").innerHTML = `
+        <p style="margin:0 0 8px;"><strong>a) Lado do coelho:</strong> o garoto pesa <strong>${D} N</strong> e a amiga pesa <strong>${S} N</strong> (ambos a 2 m do centro). Como ${S} N &gt; ${D} N, o lado da amiga é mais pesado. Logo, o coelho deve ficar <span class="destaque-res">do mesmo lado do garoto</span>.</p>
+        <div class="bloco-eq">
+          <strong>b) Distância <span class="math">x</span> (equilíbrio de momentos em torno de O):</strong><br/>
+          &sum;<span class="math">M<sub>O</sub></span> = 0 &rArr; +<span class="math">P</span><sub>garoto</sub>&middot;2 + <span class="math">P</span><sub>coelho</sub>&middot;<span class="math">x</span> &minus; <span class="math">P</span><sub>amiga</sub>&middot;2 = 0<br/>
+          ${D}&middot;2 + ${2*M}&middot;<span class="math">x</span> &minus; ${S}&middot;2 = 0 &rArr; ${2*M}<span class="math">x</span> = ${2*(S-D)} &rArr;
+          <span class="math">x</span> = ${frac(2*(S-D), 2*M)} = <span class="destaque-res">${fmt(xCoelho)} m</span>
+        </div>
+      `;
+
+      // Q4
+      const q4F1v = 2 * D, q4F2v = 2 * M, q4M = 4, q4F1h = S, q4F2h = D;
+      const q4Bx = q4F1h - q4F2h; // = M (para a direita)
+      const q4By = (q4F2v * 5 - q4F1v * 1 - q4M) / 4;
+      const q4Ay = q4F1v + q4F2v - q4By;
+      const x4 = m => 105 + m * 72;
+      document.getElementById("svg-q4").innerHTML = `<svg viewBox="0 0 700 225" xmlns="http://www.w3.org/2000/svg">${svgDefs("q4v")}
+        <line x1="${x4(0)}" y1="98" x2="${x4(7)}" y2="98" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        ${apoioMovel(x4(2), 98, "A")}${apoioFixo(x4(6), 98, "B", "q4v")}
+        <line x1="${x4(0)-6}" y1="98" x2="${x4(0)-54}" y2="98" stroke="#1f2937" stroke-width="2.2" marker-end="url(#q4v-ad)"/>
+        <text x="${x4(0)-58}" y="102" text-anchor="end" font-size="12" font-weight="700">S=${S} N</text>
+        <line x1="${x4(1)}" y1="40" x2="${x4(1)}" y2="92" stroke="#1f2937" stroke-width="2.2" marker-end="url(#q4v-ad)"/>
+        <text x="${x4(1)}" y="32" text-anchor="middle" font-size="12" font-weight="700">2D=${q4F1v} N</text>
+        <path d="M ${x4(4)+18} 92 A 18 18 0 1 0 ${x4(4)-16} 88" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#q4v-ar)"/>
+        <circle cx="${x4(4)}" cy="98" r="3.5" fill="#111827"/>
+        <text x="${x4(4)}" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">4 N·m (anti-hor.)</text>
+        <line x1="${x4(7)}" y1="40" x2="${x4(7)}" y2="92" stroke="#1f2937" stroke-width="2.2" marker-end="url(#q4v-ad)"/>
+        <text x="${x4(7)}" y="32" text-anchor="middle" font-size="12" font-weight="700">2M=${q4F2v} N</text>
+        <line x1="${x4(7)+6}" y1="98" x2="${x4(7)+52}" y2="98" stroke="#1f2937" stroke-width="2.2" marker-end="url(#q4v-ad)"/>
+        <text x="${x4(7)+56}" y="102" font-size="12" font-weight="700">D=${D} N</text>
+        <line x1="${x4(2)}" y1="170" x2="${x4(2)}" y2="130" stroke="#195528" stroke-width="2.2" marker-end="url(#q4v-ag)"/>
+        <text x="${x4(2)}" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#195528">Aᵧ=${fmt(q4Ay)} N</text>
+        <line x1="${x4(6)}" y1="170" x2="${x4(6)}" y2="130" stroke="#195528" stroke-width="2.2" marker-end="url(#q4v-ag)"/>
+        <text x="${x4(6)}" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#195528">Bᵧ=${fmt(q4By)} N</text>
+        <line x1="${x4(6)-54}" y1="112" x2="${x4(6)-12}" y2="112" stroke="#195528" stroke-width="2" marker-end="url(#q4v-ag)"/>
+        <text x="${x4(6)-58}" y="116" text-anchor="end" font-size="11.5" font-weight="700" fill="#195528">Bₓ=${fmt(q4Bx)} N</text>
+        ${cotaH(x4(0),x4(1),200,"1m","q4v")}${cotaH(x4(1),x4(2),200,"1m","q4v")}${cotaH(x4(2),x4(4),200,"2m","q4v")}${cotaH(x4(4),x4(6),200,"2m","q4v")}${cotaH(x4(6),x4(7),200,"1m","q4v")}
+      </svg>`;
+      document.getElementById("q4-resp").innerHTML = `
+        <div class="bloco-eq"><strong>Somatório de forças em <span class="math">x</span> = 0</strong> (para a direita + &rarr;):<br/><span class="math">B<sub>x</sub></span> &minus; ${q4F1h} + ${q4F2h} = 0 &rArr; <span class="destaque-res">B<sub>x</sub> = ${fmt(q4Bx)} N (&rarr;)</span></div>
+        <div class="bloco-eq"><strong>Somatório de forças em <span class="math">y</span> = 0</strong> (adota-se para cima positivo &uarr; +):<br/><span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> &minus; ${q4F1v} &minus; ${q4F2v} = 0<br/><span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> = <strong>${q4F1v + q4F2v} N</strong></div>
+        <div class="bloco-eq"><strong>Somatório de momentos em <span class="math">A</span> = 0</strong> (anti-horário + &#8634;):<br/>+${q4F1v}&middot;1 + 4 + 4<span class="math">B<sub>y</sub></span> &minus; ${q4F2v}&middot;5 = 0 &rArr; <span class="math">B<sub>y</sub></span> = ${frac((5*q4F2v) + " &minus; " + q4F1v + " &minus; 4", "4")} = <span class="destaque-res">${fmt(q4By)} N (${q4By>=0?"&uarr;":"&darr;"})</span></div>
+        <div class="bloco-eq"><strong>Substituindo em &sum;<span class="math">F<sub>y</sub></span> = 0:</strong> <span class="math">A<sub>y</sub></span> = ${q4F1v + q4F2v} &minus; (${fmt(q4By)}) = <span class="destaque-res">${fmt(q4Ay)} N (${q4Ay>=0?"&uarr;":"&darr;"})</span></div>
+        <div class="parecer"><strong>Texto descritivo final:</strong> No equilíbrio, o apoio móvel <strong>A</strong> desenvolve reação vertical <strong>A<sub>y</sub> = ${fmt(Math.abs(q4Ay))} N</strong> (${q4Ay>=0?"para cima":"para baixo"}), e o apoio fixo <strong>B</strong> desenvolve <strong>B<sub>x</sub> = ${fmt(q4Bx)} N</strong> para a direita e <strong>B<sub>y</sub> = ${fmt(Math.abs(q4By))} N</strong> (${q4By>=0?"para cima":"para baixo"}).</div>
+      `;
+
+      // Q5
+      const q5F1v = 2 * D;
+      const q5F2v = 2 * M * 3; // retângulo em x=4.5 (2.5m de A)
+      const q5F3v = ((2 * S - 2 * M) * 3) / 2; // triângulo em x=4.0 (2.0m de A)
+      const q5Bx = D + M; // = S (para a direita)
+      const q5By = (q5F2v * 2.5 + q5F3v * 2 - q5F1v * 1) / 4;
+      const q5Ay = q5F1v + q5F2v + q5F3v - q5By;
+      const x5 = m => 105 + m * 82;
+      document.getElementById("svg-q5").innerHTML = `<svg viewBox="0 0 700 232" xmlns="http://www.w3.org/2000/svg">${svgDefs("q5v")}
+        <polygon points="${x5(3)},104 ${x5(3)},46 ${x5(6)},76 ${x5(6)},104" fill="#237337" fill-opacity="0.1" stroke="#1f2937" stroke-width="1.6"/>
+        <text x="${x5(3)}" y="38" text-anchor="middle" font-size="11.5" font-weight="700">2S=${2*S}</text>
+        <text x="${x5(6)}" y="68" text-anchor="middle" font-size="11.5" font-weight="700">2M=${2*M}</text>
+        <line x1="${x5(4)}" y1="24" x2="${x5(4)}" y2="54" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#q5v-ar)"/>
+        <text x="${x5(4)-24}" y="22" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">R_tri=${fmt(q5F3v)}</text>
+        <line x1="${x5(4.5)}" y1="12" x2="${x5(4.5)}" y2="58" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#q5v-ar)"/>
+        <text x="${x5(4.5)+44}" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">R_ret=${fmt(q5F2v)}</text>
+
+        <line x1="${x5(0)}" y1="104" x2="${x5(6)}" y2="104" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+        ${apoioMovel(x5(2), 104, "A")}${apoioFixo(x5(6), 104, "B", "q5v")}
+
+        <line x1="${x5(0)-6}" y1="104" x2="${x5(0)-52}" y2="104" stroke="#1f2937" stroke-width="2.2" marker-end="url(#q5v-ad)"/>
+        <text x="${x5(0)-56}" y="108" text-anchor="end" font-size="12" font-weight="700">D=${D} N</text>
+        <line x1="${x5(1)}" y1="48" x2="${x5(1)}" y2="98" stroke="#1f2937" stroke-width="2.2" marker-end="url(#q5v-ad)"/>
+        <text x="${x5(1)}" y="40" text-anchor="middle" font-size="12" font-weight="700">2D=${q5F1v} N</text>
+        <line x1="${x5(2.8)}" y1="92" x2="${x5(2.15)}" y2="92" stroke="#1f2937" stroke-width="2" marker-end="url(#q5v-ad)"/>
+        <text x="${x5(2.5)}" y="85" text-anchor="middle" font-size="11.5" font-weight="700">M=${M} N</text>
+
+        <line x1="${x5(2)}" y1="176" x2="${x5(2)}" y2="136" stroke="#195528" stroke-width="2.2" marker-end="url(#q5v-ag)"/>
+        <text x="${x5(2)}" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#195528">Aᵧ=${fmt(q5Ay)} N</text>
+        <line x1="${x5(6)}" y1="176" x2="${x5(6)}" y2="136" stroke="#195528" stroke-width="2.2" marker-end="url(#q5v-ag)"/>
+        <text x="${x5(6)}" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#195528">Bᵧ=${fmt(q5By)} N</text>
+        <line x1="${x5(6)-54}" y1="118" x2="${x5(6)-12}" y2="118" stroke="#195528" stroke-width="2" marker-end="url(#q5v-ag)"/>
+        <text x="${x5(6)-58}" y="122" text-anchor="end" font-size="11.5" font-weight="700" fill="#195528">Bₓ=${fmt(q5Bx)} N</text>
+
+        ${cotaH(x5(0),x5(1),206,"1 m","q5v")}${cotaH(x5(1),x5(2),206,"1 m","q5v")}${cotaH(x5(2),x5(3),206,"1 m","q5v")}${cotaH(x5(3),x5(6),206,"3 m","q5v")}
+      </svg>`;
+
+      const conc = q5Ay > q5By
+        ? `<strong>CONCORDAMOS</strong> com o colega: o Pilar A (<strong>${fmt(q5Ay)} N</strong>) recebe maior carga vertical que o Pilar B (<strong>${fmt(q5By)} N</strong>).`
+        : (q5By > q5Ay
+          ? `<strong>DISCORDAMOS</strong> do colega: o Pilar B (<strong>${fmt(q5By)} N</strong>) é mais solicitado que o Pilar A (<strong>${fmt(q5Ay)} N</strong>).`
+          : `Ambos os pilares recebem a mesma carga vertical (<strong>${fmt(q5Ay)} N</strong>).`);
+
+      document.getElementById("q5-resp").innerHTML = `
+        <div class="bloco-eq">
+          <strong>Decomposição da carga trapezoidal (de 3 m a 6 m):</strong><br/>
+          &bull; Parcela retangular: <span class="math">R</span><sub>ret</sub> = (2<span class="math">M</span>)&middot;3 = ${2*M}&middot;3 = <strong>${fmt(q5F2v)} N</strong> (a 2,5 m à direita de A).<br/>
+          &bull; Parcela triangular: <span class="math">R</span><sub>tri</sub> = ${frac("(2S &minus; 2M) &middot; 3", "2")} = <strong>${fmt(q5F3v)} N</strong> (a 1/3 de 3 m a partir do pico = 2,0 m à direita de A).
+        </div>
+        <div class="bloco-eq"><strong>Somatório de forças em <span class="math">x</span> = 0</strong> (para a direita + &rarr;):<br/><span class="math">B<sub>x</sub></span> &minus; ${D} &minus; ${M} = 0 &rArr; <span class="destaque-res">B<sub>x</sub> = ${fmt(q5Bx)} N (&rarr;)</span></div>
+        <div class="bloco-eq"><strong>Somatório de forças em <span class="math">y</span> = 0</strong> (adota-se para cima positivo &uarr; +):<br/><span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> &minus; ${q5F1v} &minus; ${fmt(q5F2v)} &minus; ${fmt(q5F3v)} = 0<br/><span class="math">A<sub>y</sub></span> + <span class="math">B<sub>y</sub></span> = <strong>${fmt(q5F1v + q5F2v + q5F3v)} N</strong></div>
+        <div class="bloco-eq"><strong>Somatório de momentos em <span class="math">A</span> = 0</strong> (anti-horário + &#8634;):<br/>+${q5F1v}&middot;1 &minus; ${fmt(q5F2v)}&middot;2,5 &minus; ${fmt(q5F3v)}&middot;2 + 4<span class="math">B<sub>y</sub></span> = 0 &rArr; <span class="math">B<sub>y</sub></span> = ${frac(fmt(q5F2v*2.5 + q5F3v*2 - q5F1v), "4")} = <span class="destaque-res">${fmt(q5By)} N (&uarr;)</span></div>
+        <div class="bloco-eq"><strong>Substituindo em &sum;<span class="math">F<sub>y</sub></span> = 0:</strong> <span class="math">A<sub>y</sub></span> = ${fmt(q5F1v + q5F2v + q5F3v)} &minus; ${fmt(q5By)} = <span class="destaque-res">${fmt(q5Ay)} N (&uarr;)</span></div>
+        <div class="parecer"><strong>Parecer Técnico:</strong> Os cálculos resultaram em <strong>A<sub>y</sub> = ${fmt(q5Ay)} N</strong> e <strong>B<sub>y</sub> = ${fmt(q5By)} N</strong>. Portanto, ${conc}</div>
+      `;
+    }
+
+    (function init() {
+      renderQ2();
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("d")) document.getElementById("input-dia").value = p.get("d");
+      if (p.get("m")) document.getElementById("input-mes").value = p.get("m");
+      document.getElementById("input-dia").addEventListener("input", calcular);
+      document.getElementById("input-mes").addEventListener("input", calcular);
+      document.getElementById("btn-link").addEventListener("click", function () {
+        const url = `${location.origin}${location.pathname}?d=${encodeURIComponent(document.getElementById("input-dia").value)}&m=${encodeURIComponent(document.getElementById("input-mes").value)}`;
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(() => { this.textContent = "Link copiado!"; setTimeout(() => this.textContent = "Copiar link desta data", 2000); }); } else { prompt("Copie o link:", url); }
+      });
+      calcular();
+    })();
+  </script>
+</body>
+</html>

@@ -16,9 +16,7 @@
       --cartao: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -30,7 +28,7 @@
     }
 
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 28px 16px 48px;
     }
@@ -42,45 +40,28 @@
       padding: 24px 24px 20px;
       text-align: center;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
-    .instituicao {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .subinfo {
-      font-size: 0.92rem;
-      color: var(--texto-sec);
-      margin-top: 3px;
-    }
-
-    .titulo {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--if-verde);
-      margin: 12px 0 6px;
-    }
-
-    .descricao {
-      font-size: 0.92rem;
-      color: var(--texto-sec);
-      margin: 0;
-    }
+    .instituicao { font-size: 1.05rem; font-weight: 700; }
+    .subinfo { font-size: 0.92rem; color: var(--texto-sec); margin-top: 3px; }
+    .titulo { font-size: 1.45rem; font-weight: 700; color: var(--if-verde); margin: 12px 0 6px; }
+    .descricao { font-size: 0.92rem; color: var(--texto-sec); margin: 0; }
 
     .secao-titulo {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--texto-sec);
-      margin: 18px 0 10px 4px;
+      color: var(--if-verde-escuro);
+      margin: 22px 0 10px 4px;
+      border-bottom: 1px solid var(--if-verde-borda);
+      padding-bottom: 4px;
     }
 
     .lista-gabaritos {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
@@ -88,16 +69,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: var(--cartao);
       border: 1px solid #e5e7eb;
       border-left: 5px solid var(--if-verde);
       border-radius: 10px;
-      padding: 16px 20px;
+      padding: 14px 18px;
       text-decoration: none;
       color: inherit;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+    }
+
+    .gabarito-link.full {
+      grid-column: 1 / -1;
     }
 
     .gabarito-link:hover {
@@ -108,13 +93,13 @@
 
     .gabarito-info h2 {
       margin: 0 0 4px;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--if-verde-escuro);
     }
 
     .gabarito-info p {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--texto-sec);
     }
 
@@ -123,15 +108,15 @@
       background: var(--if-verde-claro);
       color: var(--if-verde-escuro);
       border: 1px solid var(--if-verde-borda);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 1px 8px;
       border-radius: 999px;
       margin-bottom: 5px;
     }
 
     .seta {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--if-verde);
       flex-shrink: 0;
@@ -143,37 +128,121 @@
       color: var(--texto-sec);
       margin-top: 32px;
     }
+
+    @media (max-width: 700px) {
+      .lista-gabaritos { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="cabecalho">
       <div class="instituicao">Instituto Federal de Rondônia &mdash; <em>Campus</em> Porto Velho Calama</div>
-      <div class="subinfo">Curso Técnico em Edificações &ndash; 2° ano &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
-      <h1 class="titulo">Estabilidade das Construções &mdash; Gabaritos Interativos</h1>
-      <p class="descricao">Selecione a avaliação abaixo e informe seus dados personalizados para consultar a resolução completa passo a passo.</p>
+      <div class="subinfo">Curso Técnico Integrado em Edificações &ndash; 2° ano &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
+      <h1 class="titulo">Estabilidade das Construções &mdash; Gabaritos Interativos (2026)</h1>
+      <p class="descricao">Selecione sua avaliação abaixo e informe sua data de nascimento (Dia e Mês) para consultar a resolução personalizada passo a passo.</p>
     </header>
 
-    <div class="secao-titulo">Avaliações Disponíveis</div>
-
-    <main class="lista-gabaritos">
-      <!--
-        PARA ADICIONAR UM NOVO GABARITO NO FUTURO:
-        1. Suba o novo arquivo .html neste mesmo repositório do GitHub.
-        2. Copie o bloco <a class="gabarito-link" ...>...</a> abaixo e altere o href, título e descrição.
-      -->
-      <a class="gabarito-link" href="gabarito-recuperacao-2sem-2026.html">
+    <!-- 1º SEMESTRE -->
+    <div class="secao-titulo">1° Semestre &mdash; 2026</div>
+    <section class="lista-gabaritos">
+      <a class="gabarito-link" href="gabarito-b1-modelo1-2026.html">
         <div class="gabarito-info">
-          <span class="tag-ano">2026 &bull; 2° Semestre</span>
-          <h2>Avaliação de Recuperação do 2° Semestre</h2>
-          <p>Reações de apoio, momentos pelo corte da seção e diagramas N, V e M (dados: dia e mês de nascimento).</p>
+          <span class="tag-ano">1° Bimestre &bull; Modelo 1</span>
+          <h2>Avaliação do 1° Bimestre (1)</h2>
+          <p>NBR 6118 (pilares), resultante de 3 forças em B e içamento de viga.</p>
         </div>
         <span class="seta">&rarr;</span>
       </a>
-    </main>
+
+      <a class="gabarito-link" href="gabarito-b1-modelo2-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">1° Bimestre &bull; Modelo 2</span>
+          <h2>Avaliação do 1° Bimestre (2)</h2>
+          <p>NBR 6122/6118, resultante vetorial em poste, ponto B e içamento.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link" href="gabarito-b2-matutino-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">2° Bimestre &bull; Matutino</span>
+          <h2>Avaliação do 2° Bimestre (Mat.)</h2>
+          <p>Equilíbrio no plano, haste AC + cabo BC e cabos com cargas P e Q.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link" href="gabarito-b2-vespertino-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">2° Bimestre &bull; Vespertino</span>
+          <h2>Avaliação do 2° Bimestre (Vesp.)</h2>
+          <p>Equilíbrio no plano, cabos simétricos (30°) e cabos entre postes.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link full" href="gabarito-recuperacao-1sem-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">Recuperação &bull; 1° Semestre</span>
+          <h2>Avaliação de Recuperação do 1° Semestre</h2>
+          <p>Equilíbrio de 4 cabos em anel, conexão de aeronave e sustentação de tubulação pesada.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+    </section>
+
+    <!-- 2º SEMESTRE -->
+    <div class="secao-titulo">2° Semestre &mdash; 2026</div>
+    <section class="lista-gabaritos">
+      <a class="gabarito-link" href="gabarito-b3-matutino-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">3° Bimestre &bull; Matutino</span>
+          <h2>Avaliação do 3° Bimestre (Mat.)</h2>
+          <p>Gangorra, estaticidade, tabela de apoios, reações e carga trapezoidal.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link" href="gabarito-b3-vespertino-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">3° Bimestre &bull; Vespertino</span>
+          <h2>Avaliação do 3° Bimestre (Vesp.)</h2>
+          <p>Gangorra, estaticidade, apoios, viga com momento e carga trapezoidal.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link" href="gabarito-b4-modeloA-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">4° Bimestre &bull; Modelo A</span>
+          <h2>Avaliação do 4° Bimestre (A)</h2>
+          <p>Reações, cortes de seção, diagramas N, V, M e armaduras em concreto.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link" href="gabarito-b4-modeloB-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">4° Bimestre &bull; Modelo B</span>
+          <h2>Avaliação do 4° Bimestre (B)</h2>
+          <p>Reações, cortes de seção, diagramas N, V, M e esforços de dimensionamento.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+
+      <a class="gabarito-link full" href="gabarito-recuperacao-2sem-2026.html">
+        <div class="gabarito-info">
+          <span class="tag-ano">Recuperação &bull; 2° Semestre</span>
+          <h2>Avaliação de Recuperação do 2° Semestre</h2>
+          <p>Viga biapoiada, viga com balanço e carga distribuída, cortes de seção e diagramas N, V e M.</p>
+        </div>
+        <span class="seta">&rarr;</span>
+      </a>
+    </section>
 
     <footer class="rodape">
-      IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções
+      IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções &bull; Prof. Celso José Roberto Soares Júnior
     </footer>
   </div>
 </body>

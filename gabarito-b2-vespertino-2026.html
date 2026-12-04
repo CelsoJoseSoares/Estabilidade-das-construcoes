@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabarito — 2° Bimestre (Vespertino) — Estabilidade das Construções</title>
+  <style>
+    :root { --if-verde:#237337; --if-verde-escuro:#195528; --if-verde-claro:#edf6ef; --if-verde-borda:#b7d8bf; --texto:#1f2937; --texto-sec:#4b5563; --fundo:#f3f5f7; --cartao:#ffffff; --borda:#d1d5db; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif; background:var(--fundo); color:var(--texto); line-height:1.55; }
+    .container { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
+    .nav-voltar { margin-bottom:12px; }
+    .nav-voltar a { display:inline-flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:600; color:var(--if-verde-escuro); text-decoration:none; background:var(--cartao); border:1px solid var(--if-verde-borda); padding:6px 12px; border-radius:8px; }
+    header.cabecalho { background:var(--cartao); border-top:6px solid var(--if-verde); border-radius:10px; padding:22px 24px 18px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.06); margin-bottom:18px; }
+    .instituicao { font-size:1.05rem; font-weight:700; }
+    .subinfo { font-size:0.92rem; color:var(--texto-sec); margin-top:2px; }
+    .titulo-prova { font-size:1.4rem; font-weight:700; color:var(--if-verde); margin:10px 0 4px; }
+    .badge-gabarito { display:inline-block; background:var(--if-verde-claro); color:var(--if-verde-escuro); border:1px solid var(--if-verde-borda); font-size:0.8rem; font-weight:600; padding:2px 10px; border-radius:999px; }
+    .painel-entrada { background:var(--cartao); border:1px solid var(--if-verde-borda); border-radius:10px; padding:18px 20px; margin-bottom:18px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+    .painel-topo { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; }
+    .campos-data { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+    .campo-grupo { display:flex; flex-direction:column; gap:4px; }
+    .campo-grupo label { font-size:0.85rem; font-weight:600; }
+    .campo-grupo input { width:115px; padding:8px 12px; font-size:1.08rem; font-weight:700; color:var(--if-verde-escuro); border:2px solid var(--if-verde-borda); border-radius:8px; text-align:center; outline:none; }
+    .acoes { display:flex; flex-wrap:wrap; gap:8px; }
+    .btn { padding:9px 15px; font-size:0.9rem; font-weight:600; border-radius:8px; border:1px solid transparent; cursor:pointer; }
+    .btn-verde { background:var(--if-verde); color:#fff; }
+    .btn-sec { background:#f3f4f6; color:var(--texto); border-color:var(--borda); }
+    .cargas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid #e5e7eb; }
+    .carga-card { background:var(--if-verde-claro); border:1px solid var(--if-verde-borda); border-radius:8px; padding:10px 14px; text-align:center; }
+    .carga-formula { font-size:0.84rem; color:var(--texto-sec); }
+    .carga-valor { font-size:1.25rem; font-weight:700; color:var(--if-verde-escuro); margin-top:2px; }
+    .alerta-data { margin-top:10px; padding:8px 12px; border-radius:6px; font-size:0.86rem; display:none; }
+    .alerta-data.erro { display:block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+    .questao-card { background:var(--cartao); border-radius:10px; padding:22px 24px; margin-bottom:22px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border:1px solid #e5e7eb; }
+    .questao-header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:2px solid var(--if-verde-claro); padding-bottom:8px; margin-bottom:12px; }
+    .questao-titulo { font-size:1.18rem; font-weight:700; color:var(--if-verde); margin:0; }
+    .questao-pontos { font-size:0.85rem; font-weight:600; color:var(--texto-sec); background:#f3f4f6; padding:2px 10px; border-radius:999px; }
+    .enunciado { font-size:0.95rem; margin:0 0 12px; }
+    .figura-box { background:#fcfdfd; border:1px solid #e5e7eb; border-radius:8px; padding:10px 8px; margin:10px 0 14px; text-align:center; overflow-x:auto; }
+    .figura-legenda { font-size:0.78rem; font-weight:600; color:var(--texto-sec); margin-bottom:4px; text-transform:uppercase; }
+    .figura-box svg { max-width:100%; height:auto; display:block; margin:0 auto; }
+    .resolucao-bloco { background:var(--if-verde-claro); border:1px solid var(--if-verde-borda); border-radius:8px; padding:14px 16px; margin-top:12px; }
+    .resolucao-titulo { font-size:0.98rem; font-weight:700; color:var(--if-verde-escuro); margin:0 0 10px; }
+    .item-solucao { background:#fff; border:1px solid #d9eadc; border-radius:7px; padding:12px 14px; font-size:0.93rem; }
+    .bloco-eq { background:#f9fafb; border-left:3px solid var(--if-verde); padding:6px 10px; border-radius:0 6px 6px 0; margin:5px 0 8px; font-size:0.91rem; }
+    .destaque-res { display:inline-block; background:var(--if-verde-claro); color:var(--if-verde-escuro); font-weight:700; padding:1px 6px; border-radius:4px; border:1px solid var(--if-verde-borda); }
+    .math { font-family:"Cambria Math",Georgia,serif; font-style:italic; }
+    .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 3px; font-size:0.9em; line-height:1.15; }
+    .frac .num { border-bottom:1px solid var(--texto); padding:0 4px 1px; }
+    .frac .den { padding:1px 4px 0; }
+    footer.rodape { text-align:center; font-size:0.82rem; color:var(--texto-sec); margin-top:24px; }
+    @media (max-width:720px) { .cargas-grid { grid-template-columns:1fr; } }
+    @media print { body{background:#fff;} .acoes,.nao-imprimir{display:none!important;} .questao-card{box-shadow:none;border:1px solid #ccc;} .quebra-pagina{page-break-before:always;} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav-voltar nao-imprimir"><a href="index.html">&larr; Voltar para todos os gabaritos</a></nav>
+
+    <header class="cabecalho">
+      <div class="instituicao">Instituto Federal de Rondônia &mdash; <em>Campus</em> Porto Velho Calama</div>
+      <div class="subinfo">Curso Técnico em Edificações &ndash; 2° Ano (Vespertino) &nbsp;|&nbsp; Estabilidade das Construções &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
+      <div class="titulo-prova">Avaliação do 2° Bimestre (Vespertino) &ndash; 2026</div>
+      <span class="badge-gabarito">Gabarito Personalizado Interativo &bull; Total: 60 pontos</span>
+    </header>
+
+    <section class="painel-entrada">
+      <div class="painel-topo">
+        <div class="campos-data">
+          <div class="campo-grupo"><label for="input-dia">Dia (<span class="math">D</span>)</label><input type="number" id="input-dia" min="1" max="31" value="15" inputmode="numeric" /></div>
+          <div class="campo-grupo"><label for="input-mes">Mês (<span class="math">M</span>)</label><input type="number" id="input-mes" min="1" max="12" value="6" inputmode="numeric" /></div>
+        </div>
+        <div class="acoes">
+          <button type="button" class="btn btn-sec" id="btn-link">Copiar link desta data</button>
+          <button type="button" class="btn btn-verde" onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+      </div>
+      <div id="alerta-data" class="alerta-data"></div>
+      <div class="cargas-grid">
+        <div class="carga-card"><div class="carga-formula">Dia (<span class="math">D</span>)</div><div class="carga-valor" id="val-D">—</div></div>
+        <div class="carga-card"><div class="carga-formula">Mês (<span class="math">M</span>)</div><div class="carga-valor" id="val-M">—</div></div>
+        <div class="carga-card"><div class="carga-formula">Soma (<span class="math">S = D + M</span>)</div><div class="carga-valor" id="val-S">—</div></div>
+      </div>
+    </section>
+
+    <div id="conteudo-gabarito">
+      <!-- Q1 -->
+      <article class="questao-card">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 1 &mdash; Equilíbrio Estático no Plano</h2><span class="questao-pontos">10 pontos</span></div>
+        <div class="resolucao-bloco">
+          <div class="resolucao-titulo">Resposta &mdash; Questão 1</div>
+          <div class="item-solucao">
+            <p style="margin:0 0 8px;">Afirmar que uma estrutura plana está em <strong>equilíbrio estático</strong> significa que ela permanece em repouso (sem deslocamentos lineares ou rotacionais), com força resultante e momento resultante iguais a zero.</p>
+            <p style="margin:0;"><strong>Condições necessárias e suficientes:</strong> <span class="destaque-res">&sum;F<sub>x</sub> = 0</span>, <span class="destaque-res">&sum;F<sub>y</sub> = 0</span> e <span class="destaque-res">&sum;M = 0</span> (para partícula, bastam &sum;F<sub>x</sub> = 0 e &sum;F<sub>y</sub> = 0).</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Q2 -->
+      <article class="questao-card quebra-pagina">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 2 &mdash; Cabos Simétricos AC e BC (30°)</h2><span class="questao-pontos">25 pontos</span></div>
+        <p class="enunciado">Dois cabos AC e BC (ambos a 30° com a vertical) estão ligados em C, onde atuam <span class="math">Q = S</span> N (horizontal para a esquerda) e <span class="math">P = D</span> N (45° abaixo da horizontal para a direita). Determine a força nos cabos AC e BC.</p>
+        <div class="figura-box"><div class="figura-legenda">Diagrama de Corpo Livre no ponto C &mdash; Questão 2</div><div id="svg-q2"></div></div>
+        <div class="resolucao-bloco"><div class="resolucao-titulo">Resolução &mdash; Questão 2</div><div class="item-solucao" id="q2-resp"></div></div>
+      </article>
+
+      <!-- Q3 -->
+      <article class="questao-card quebra-pagina">
+        <div class="questao-header"><h2 class="questao-titulo">Questão 3 &mdash; Cabos AC e BC entre Dois Postes</h2><span class="questao-pontos">25 pontos</span></div>
+        <p class="enunciado">Dois cabos ligam o ponto C (altura 2,0 m) aos postes A (altura 3,4 m, a 4,8 m à esquerda) e B (altura 3,6 m, a 3,0 m à direita). Com <span class="math">P = S</span> N vertical para baixo, determine as forças nos cabos AC e BC.</p>
+        <div class="figura-box"><div class="figura-legenda">Diagrama de Corpo Livre no ponto C &mdash; Questão 3</div><div id="svg-q3"></div></div>
+        <div class="resolucao-bloco"><div class="resolucao-titulo">Resolução &mdash; Questão 3</div><div class="item-solucao" id="q3-resp"></div></div>
+      </article>
+    </div>
+    <footer class="rodape">IFRO &ndash; <em>Campus</em> Porto Velho Calama &bull; Estabilidade das Construções &bull; Prof. Celso José Roberto Soares Júnior</footer>
+  </div>
+
+  <script>
+    const DEG = Math.PI / 180;
+    function fmt(v) { if (Math.abs(v) < 1e-9) return "0"; const a = Math.round(v*100)/100; return (Object.is(a,-0)||a===0) ? "0" : a.toFixed(2).replace(/\.?0+$/,"").replace(".",","); }
+    function frac(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+    function svgDefs(p) {
+      return `<defs>
+        <marker id="${p}-ad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L10 5 L0 8.8z" fill="#1f2937"/></marker>
+        <marker id="${p}-ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1.2 L10 5 L0 8.8z" fill="#195528"/></marker>
+      </defs>`;
+    }
+
+    function calcular() {
+      const D = parseInt(document.getElementById("input-dia").value, 10);
+      const M = parseInt(document.getElementById("input-mes").value, 10);
+      const alerta = document.getElementById("alerta-data");
+      const cont = document.getElementById("conteudo-gabarito");
+      alerta.className = "alerta-data"; alerta.textContent = "";
+      if (isNaN(D) || isNaN(M) || D < 1 || D > 31 || M < 1 || M > 12) {
+        alerta.className = "alerta-data erro"; alerta.textContent = "Informe um dia entre 1 e 31 e um mês entre 1 e 12."; cont.style.opacity = "0.35"; return;
+      }
+      cont.style.opacity = "1";
+      const S = D + M;
+      document.getElementById("val-D").textContent = D;
+      document.getElementById("val-M").textContent = M;
+      document.getElementById("val-S").textContent = S;
+
+      // Q2
+      const Q2 = S, P2 = D;
+      const diff = (Q2 - P2 * Math.cos(45*DEG)) / Math.sin(30*DEG); // TBC - TAC
+      const soma = (P2 * Math.sin(45*DEG)) / Math.cos(30*DEG);     // TBC + TAC
+      const TBC2 = (soma + diff) / 2;
+      const TAC2 = (soma - diff) / 2;
+
+      document.getElementById("svg-q2").innerHTML = `<svg viewBox="0 0 430 225" xmlns="http://www.w3.org/2000/svg">${svgDefs("q2")}
+        <line x1="60" y1="115" x2="370" y2="115" stroke="#9ca3af" stroke-dasharray="4,3"/>
+        <line x1="215" y1="20" x2="215" y2="210" stroke="#9ca3af" stroke-dasharray="4,3"/>
+        <circle cx="215" cy="115" r="4.5" fill="#111827"/>
+        <line x1="215" y1="115" x2="170" y2="37" stroke="#195528" stroke-width="2.5" marker-end="url(#q2-ag)"/>
+        <text x="164" y="34" text-anchor="end" font-size="12" font-weight="700" fill="#195528">T_AC = ${fmt(TAC2)} N (30°)</text>
+        <line x1="215" y1="115" x2="260" y2="37" stroke="#195528" stroke-width="2.5" marker-end="url(#q2-ag)"/>
+        <text x="266" y="34" font-size="12" font-weight="700" fill="#195528">T_BC = ${fmt(TBC2)} N (30°)</text>
+        <line x1="215" y1="115" x2="115" y2="115" stroke="#1f2937" stroke-width="2.5" marker-end="url(#q2-ad)"/>
+        <text x="110" y="111" text-anchor="end" font-size="12" font-weight="700">Q = ${Q2} N</text>
+        <line x1="215" y1="115" x2="280" y2="180" stroke="#1f2937" stroke-width="2.5" marker-end="url(#q2-ad)"/>
+        <text x="286" y="184" font-size="12" font-weight="700">P = ${P2} N (45°)</text>
+      </svg>`;
+
+      document.getElementById("q2-resp").innerHTML = `
+        <div class="bloco-eq">
+          <strong>Equações de equilíbrio (<span class="math">Q</span> = ${Q2} N, <span class="math">P</span> = ${P2} N):</strong><br/>
+          &bull; &sum;<span class="math">F<sub>x</sub></span> = 0: (<span class="math">T<sub>BC</sub></span> &minus; <span class="math">T<sub>AC</sub></span>)&middot;sen(30°) + ${P2}&middot;cos(45°) &minus; ${Q2} = 0 &rArr; <span class="math">T<sub>BC</sub></span> &minus; <span class="math">T<sub>AC</sub></span> = <strong>${fmt(diff)} N</strong><br/>
+          &bull; &sum;<span class="math">F<sub>y</sub></span> = 0: (<span class="math">T<sub>BC</sub></span> + <span class="math">T<sub>AC</sub></span>)&middot;cos(30°) &minus; ${P2}&middot;sen(45°) = 0 &rArr; <span class="math">T<sub>BC</sub></span> + <span class="math">T<sub>AC</sub></span> = <strong>${fmt(soma)} N</strong>
+        </div>
+        <div class="bloco-eq">
+          <strong>Resolvendo o sistema:</strong><br/>
+          <span class="destaque-res">T<sub>BC</sub> = ${fmt(TBC2)} N</span> &nbsp;|&nbsp;
+          <span class="destaque-res">T<sub>AC</sub> = ${fmt(TAC2)} N</span>
+          ${TAC2 < 0 ? `<br/><em style="font-size:0.84rem;color:#4b5563;">(Nota: o valor negativo em T<sub>AC</sub> indica que, para esses valores de Q e P, o cabo AC precisaria trabalhar à compressão — o que um cabo real não suporta.)</em>` : ""}
+        </div>
+      `;
+
+      // Q3
+      const P3 = S;
+      const TAC3 = P3 / 0.792;
+      const TBC3 = 1.088 * TAC3;
+
+      document.getElementById("svg-q3").innerHTML = `<svg viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg">${svgDefs("q3")}
+        <line x1="60" y1="115" x2="400" y2="115" stroke="#9ca3af" stroke-dasharray="4,3"/>
+        <circle cx="250" cy="115" r="4.5" fill="#111827"/>
+        <line x1="250" y1="115" x2="90" y2="68" stroke="#195528" stroke-width="2.5" marker-end="url(#q3-ag)"/>
+        <text x="90" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#195528">T_AC = ${fmt(TAC3)} N (L=5,0 m)</text>
+        <line x1="250" y1="115" x2="365" y2="54" stroke="#195528" stroke-width="2.5" marker-end="url(#q3-ag)"/>
+        <text x="365" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#195528">T_BC = ${fmt(TBC3)} N (L=3,4 m)</text>
+        <line x1="250" y1="115" x2="250" y2="185" stroke="#1f2937" stroke-width="2.5" marker-end="url(#q3-ad)"/>
+        <text x="260" y="184" font-size="12" font-weight="700">P = ${P3} N</text>
+      </svg>`;
+
+      document.getElementById("q3-resp").innerHTML = `
+        <div class="bloco-eq">
+          <strong>Comprimentos e razões geométricas dos cabos:</strong><br/>
+          &bull; Cabo AC: &Delta;x = 4,8 m, &Delta;y = 3,4 &minus; 2,0 = 1,4 m &rArr; <span class="math">L<sub>AC</sub></span> = &radic;(4,8&sup2; + 1,4&sup2;) = <strong>5,0 m</strong> (cos = 0,96; sen = 0,28).<br/>
+          &bull; Cabo BC: &Delta;x = 3,0 m, &Delta;y = 3,6 &minus; 2,0 = 1,6 m &rArr; <span class="math">L<sub>BC</sub></span> = &radic;(3,0&sup2; + 1,6&sup2;) = <strong>3,4 m</strong> (cos = 15/17; sen = 8/17).
+        </div>
+        <div class="bloco-eq">
+          <strong>&sum;<span class="math">F<sub>x</sub></span> = 0:</strong> &minus;0,96&thinsp;<span class="math">T<sub>AC</sub></span> + (15/17)&thinsp;<span class="math">T<sub>BC</sub></span> = 0 &rArr; <span class="math">T<sub>BC</sub></span> = 1,088&thinsp;<span class="math">T<sub>AC</sub></span><br/>
+          <strong>&sum;<span class="math">F<sub>y</sub></span> = 0:</strong> 0,28&thinsp;<span class="math">T<sub>AC</sub></span> + (8/17)&thinsp;(1,088&thinsp;<span class="math">T<sub>AC</sub></span>) = ${P3} &rArr; 0,792&thinsp;<span class="math">T<sub>AC</sub></span> = ${P3}<br/>
+          <span class="destaque-res">T<sub>AC</sub> = ${fmt(TAC3)} N</span> &nbsp;|&nbsp; <span class="destaque-res">T<sub>BC</sub> = ${fmt(TBC3)} N</span>
+        </div>
+      `;
+    }
+
+    (function init() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("d")) document.getElementById("input-dia").value = p.get("d");
+      if (p.get("m")) document.getElementById("input-mes").value = p.get("m");
+      document.getElementById("input-dia").addEventListener("input", calcular);
+      document.getElementById("input-mes").addEventListener("input", calcular);
+      document.getElementById("btn-link").addEventListener("click", function () {
+        const url = `${location.origin}${location.pathname}?d=${encodeURIComponent(document.getElementById("input-dia").value)}&m=${encodeURIComponent(document.getElementById("input-mes").value)}`;
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(url).then(() => { this.textContent = "Link copiado!"; setTimeout(() => this.textContent = "Copiar link desta data", 2000); }); } else { prompt("Copie o link:", url); }
+      });
+      calcular();
+    })();
+  </script>
+</body>
+</html>
