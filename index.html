@@ -50,6 +50,49 @@
     .titulo { font-size: 1.5rem; font-weight: 700; color: var(--if-verde); margin: 10px 0 4px; }
     .descricao { font-size: 0.9rem; color: var(--texto-sec); margin: 0; }
 
+    /* Barra discreta de visitas e usuários online */
+    .barra-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 5px 14px;
+      background: var(--if-verde-claro);
+      border: 1px solid var(--if-verde-borda);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: var(--if-verde-escuro);
+      font-weight: 600;
+    }
+
+    .stat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-sep {
+      color: var(--if-verde-borda);
+      user-select: none;
+    }
+
+    .ponto-online {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6);
+      animation: pulsar 2s infinite;
+    }
+
+    @keyframes pulsar {
+      0%   { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
+      70%  { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
     /* Abas de navegação */
     nav.abas {
       display: flex;
@@ -327,6 +370,11 @@
       <div class="subinfo">Curso Técnico Integrado em Edificações &ndash; 2° Ano &nbsp;|&nbsp; Prof. Celso José Roberto Soares Júnior</div>
       <h1 class="titulo">Estabilidade das Construções</h1>
       <p class="descricao">Portal de materiais de estudo, aulas, apostila, listas de exercícios, provas e gabaritos personalizados.</p>
+      <div class="barra-stats" id="barra-stats" aria-live="polite">
+        <span class="stat-item"><span class="ponto-online"></span><span id="stat-online">--</span> online agora</span>
+        <span class="stat-sep">&bull;</span>
+        <span class="stat-item"><span id="stat-visitas">--</span> visitas</span>
+      </div>
     </header>
 
     <nav class="abas" role="tablist">
@@ -660,6 +708,65 @@
         ativarAba(hash);
       }
     })();
+  </script>
+
+  <!-- =========================================================================
+       CONTADOR DE VISITAS E USUÁRIOS ONLINE EM TEMPO REAL (FIREBASE)
+       Cole a URL do seu Firebase Realtime Database na linha abaixo!
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      onDisconnect,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    // >>> COLE AQUI A URL DO SEU FIREBASE REALTIME DATABASE <<<
+    // Exemplo: "https://estabilidade-ifro-default-rtdb.firebaseio.com"
+    const FIREBASE_DATABASE_URL = "https://estabilidade-das-construcoes-default-rtdb.firebaseio.com";
+
+    if (FIREBASE_DATABASE_URL && FIREBASE_DATABASE_URL.startsWith("https://")) {
+      try {
+        const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
+        const db = getDatabase(app);
+
+        // 1) Contador de visitas totais (conta 1 vez por sessão aberta no navegador)
+        const visitasRef = ref(db, "stats/visitas");
+        if (!sessionStorage.getItem("ec_visita_contada")) {
+          runTransaction(visitasRef, atual => (atual || 0) + 1)
+            .then(() => sessionStorage.setItem("ec_visita_contada", "1"))
+            .catch(() => {});
+        }
+        onValue(visitasRef, snap => {
+          const total = snap.val() || 0;
+          document.getElementById("stat-visitas").textContent = total.toLocaleString("pt-BR");
+        });
+
+        // 2) Presença em tempo real (quantas pessoas estão vendo o site agora)
+        const sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(36).slice(2));
+        const onlineListaRef = ref(db, "stats/online");
+        const meuNoRef = ref(db, "stats/online/" + sessionId);
+        const conectadoRef = ref(db, ".info/connected");
+
+        onValue(conectadoRef, snap => {
+          if (snap.val() === true) {
+            onDisconnect(meuNoRef).remove();
+            set(meuNoRef, true);
+          }
+        });
+
+        onValue(onlineListaRef, snap => {
+          const qtd = snap.exists() ? Object.keys(snap.val()).length : 0;
+          document.getElementById("stat-online").textContent = qtd.toLocaleString("pt-BR");
+        });
+      } catch (err) {
+        console.warn("Firebase stats:", err);
+      }
+    }
   </script>
 </body>
 </html>
